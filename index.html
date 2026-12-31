@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViVi French — Immersive French Travel &amp; Language Journey</title>
+  <meta name="description" content="ViVi French is a watercolor French travel &amp; language learning journey across iconic French cities and regions, 300 real-life stops, and 1,500+ micro-lessons from A0 to A2." />
+  <style>
+    :root {
+      --paper: #FBF8F1;
+      --cream: #F3EBDA;
+      --white: #FFFDF8;
+      --ink: #24211B;
+      --soft: #6C6455;
+      --cobalt: #1E5C99;
+      --cobalt-deep: #154473;
+      --cobalt-soft: #DCEAF8;
+      --coral: #C84B52;
+      --coral-dark: #A5383E;
+      --gold: #D49520;
+      --gold-soft: #FDF2D8;
+      --sage: #3E8E63;
+      --border: #E5DBC7;
+      --shadow: 0 10px 28px rgba(36, 33, 27, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(30, 92, 153, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(212, 149, 32, 0.13), transparent 38%),
+        var(--paper);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--cobalt); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(251, 248, 241, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--ink); font-weight: 700; font-size: 1.04rem; letter-spacing: 0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--cobalt), var(--gold));
+      color: var(--white); display: grid; place-items: center;
+      font-family: Georgia, "New York", serif; font-weight: 700; font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(30, 92, 153, 0.25);
+    }
+    .nav-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.89rem; font-weight: 600; }
+    .nav-links a { color: var(--soft); }
+    .nav-links a:hover { color: var(--cobalt); text-decoration: none; }
+    .nav-cta {
+      background: var(--cobalt); color: var(--white) !important;
+      padding: 6px 13px; border-radius: 999px; font-size: 0.84rem;
+    }
+    .nav-cta:hover { background: var(--cobalt-deep); }
+
+    .lang-toggle {
+      display: inline-flex; align-items: center; flex-wrap: wrap;
+      background: var(--cream); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--soft);
+      font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      padding: 4px 8px; border-radius: 999px; cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .lang-btn.active { background: var(--cobalt); color: var(--white); }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 34px 20px 64px; }
+    .hero {
+      background: linear-gradient(155deg, var(--white) 0%, var(--cream) 100%);
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 42px 34px; box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--cobalt-soft); color: var(--cobalt);
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; margin-bottom: 14px;
+    }
+    h1 {
+      font-family: Georgia, "New York", "Songti SC", "PingFang SC", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem); line-height: 1.24;
+      color: var(--ink); margin-bottom: 14px;
+    }
+    .lead { font-size: 1.04rem; color: var(--soft); max-width: 740px; }
+    .download-row { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .download-btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: var(--cobalt); color: var(--white);
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.96rem;
+      box-shadow: 0 6px 18px rgba(30, 92, 153, 0.24); text-decoration: none;
+    }
+    .download-btn:hover { background: var(--cobalt-deep); text-decoration: none; }
+    .download-hint { font-size: 0.84rem; color: var(--soft); }
+
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-top: 28px;
+    }
+    .stat-card {
+      background: rgba(255, 253, 248, 0.88); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px;
+    }
+    .stat-num { font-family: Georgia, "New York", serif; font-size: 1.38rem; font-weight: 700; color: var(--coral); }
+    .stat-label { font-size: 0.84rem; color: var(--soft); margin-top: 2px; }
+
+    section { margin-top: 44px; }
+    .section-eyebrow {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--cobalt); margin-bottom: 6px;
+    }
+    h2 {
+      font-family: Georgia, "New York", "Songti SC", serif;
+      font-size: 1.52rem; margin-bottom: 16px; color: var(--ink);
+    }
+    h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--ink); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card p { font-size: 0.94rem; color: var(--soft); }
+
+    .cities-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .city-chip {
+      padding: 6px 12px; border-radius: 999px; background: var(--cream);
+      border: 1px solid var(--border); font-size: 0.86rem; font-weight: 600; color: var(--ink);
+    }
+
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-top: 14px;
+    }
+    .price-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    }
+    .price-card.featured {
+      border: 2px solid var(--cobalt);
+      background: linear-gradient(180deg, #FFFDF8 0%, #EFF5FB 100%);
+    }
+    .price-badge {
+      display: inline-block; font-size: 0.74rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--cobalt); color: var(--white); margin-bottom: 8px;
+    }
+    .price-amount {
+      font-family: Georgia, "New York", serif; font-size: 1.45rem;
+      font-weight: 700; color: var(--coral); margin: 4px 0 6px;
+    }
+
+    .legal-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px 28px; box-shadow: var(--shadow);
+    }
+    .legal-card p, .legal-card li { font-size: 0.94rem; color: var(--soft); }
+    .legal-card p + p, .legal-card ul + p { margin-top: 12px; }
+    .legal-card h3 { margin-top: 22px; margin-bottom: 8px; color: var(--ink); }
+    .legal-card h3:first-child { margin-top: 0; }
+    .legal-card ul { padding-left: 20px; margin-top: 6px; }
+    .legal-card li + li { margin-top: 6px; }
+
+    .notice-box {
+      background: var(--cream); border-left: 3px solid var(--gold);
+      border-radius: 10px; padding: 14px 16px; margin-top: 16px;
+      font-size: 0.9rem; color: var(--ink);
+    }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 54px; padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; font-size: 0.86rem; color: var(--soft);
+    }
+    footer .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 28px 20px; }
+      .legal-card { padding: 22px 18px; }
+      .nav-links { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">V</span>
+        <span data-i18n="brandName">ViVi French · Immersive Travel</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#about" data-i18n="navAbout">About</a>
+          <a href="#pass" data-i18n="navPass">ViVi Pass</a>
+          <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+          <a href="#disclaimer" data-i18n="navLegal">Legal</a>
+          <a class="nav-cta" id="support-link" href="support.html" data-i18n="navSupport">Support</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" onclick="setLang('zh')">简中</button>
+          <button type="button" class="lang-btn" data-set-lang="zh-Hant" onclick="setLang('zh-Hant')">繁中</button>
+          <button type="button" class="lang-btn" data-set-lang="ja" onclick="setLang('ja')">日本語</button>
+          <button type="button" class="lang-btn" data-set-lang="ko" onclick="setLang('ko')">한국어</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="about">
+      <div class="pill" data-i18n="heroPill">Carnet de Voyage · iOS App</div>
+      <h1 data-i18n="heroH1">Step into France. Speak Real French from Day One.</h1>
+      <p class="lead" data-i18n="heroLead">ViVi French turns French learning into a sunlit watercolor journey across France.</p>
+
+      <div class="download-row">
+        <!-- TODO: 上线前将 href 替换为 App Store Connect 中 ViVi French 的正式链接（https://apps.apple.com/app/idXXXXXXXXXX） -->
+        <a class="download-btn" id="appstore-cta" href="https://apps.apple.com/" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">&#63743;</span>
+          <span data-i18n="downloadCta">Download on the App Store</span>
+        </a>
+        <span class="download-hint" data-i18n="downloadHint">iPhone · iOS 18.0+ · Free to start in every city</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" data-i18n="stat1Num">French Cities</div>
+          <div class="stat-label" data-i18n="stat1Lab">Paris all the way to the Alps</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-i18n="stat2Num">300 Stops</div>
+          <div class="stat-label" data-i18n="stat2Lab">1,500+ bite-sized micro-lessons</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">A0 → A2</div>
+          <div class="stat-label" data-i18n="stat3Lab">Complete beginner to daily fluency</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-i18n="stat4Num">Offline Ready</div>
+          <div class="stat-label" data-i18n="stat4Lab">Downloadable city flight packs</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-eyebrow" data-i18n="featEyebrow">What Makes ViVi French Different</div>
+      <h2 data-i18n="featH2">An Interactive Watercolor Journey, Not a Textbook</h2>
+      <div class="grid">
+        <article class="card">
+          <h3 data-i18n="f1Title">Real-Life Scene Theater &amp; X-Ray Subtitles</h3>
+          <p data-i18n="f1Desc"></p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f2Title">Gentle Speaking &amp; Phonetics Lab</h3>
+          <p data-i18n="f2Desc"></p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f3Title">Smart FSRS Review &amp; Mini-Games</h3>
+          <p data-i18n="f3Desc"></p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f4Title">Travel Journal &amp; City Stamp Collection</h3>
+          <p data-i18n="f4Desc"></p>
+        </article>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <h3 data-i18n="citiesTitle">Explore Iconic French Cities &amp; Regions</h3>
+        <p data-i18n="citiesDesc"></p>
+        <div class="cities-strip" id="cities-strip"></div>
+      </div>
+    </section>
+
+    <section id="pass">
+      <div class="section-eyebrow" data-i18n="passEyebrow">Transparent Pricing</div>
+      <h2 data-i18n="passH2">ViVi French Pass — All-France Access</h2>
+      <p style="color: var(--soft); font-size: 0.96rem;" data-i18n="passLead"></p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3 data-i18n="p1Title">Monthly Pass</h3>
+          <div class="price-amount"><span data-i18n="p1Price">$1.99</span> <span style="font-size: 0.85rem; color: var(--soft); font-family: inherit;" data-i18n="p1Unit">/ month</span></div>
+          <p style="font-size: 0.88rem; color: var(--soft);" data-i18n="p1Desc"></p>
+        </div>
+        <div class="price-card featured">
+          <span class="price-badge" data-i18n="p2Badge">Best Value · 7-Day Free Trial</span>
+          <h3 data-i18n="p2Title">Annual Pass</h3>
+          <div class="price-amount"><span data-i18n="p2Price">$19.99</span> <span style="font-size: 0.85rem; color: var(--soft); font-family: inherit;" data-i18n="p2Unit">/ year</span></div>
+          <p style="font-size: 0.88rem; color: var(--soft);" data-i18n="p2Desc"></p>
+        </div>
+        <div class="price-card">
+          <h3 data-i18n="p3Title">Lifetime Pass</h3>
+          <div class="price-amount"><span data-i18n="p3Price">$49.99</span> <span style="font-size: 0.85rem; color: var(--soft); font-family: inherit;" data-i18n="p3Unit">one-time</span></div>
+          <p style="font-size: 0.88rem; color: var(--soft);" data-i18n="p3Desc"></p>
+        </div>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--soft); margin-top: 10px;" data-i18n="priceFootnote"></p>
+    </section>
+
+    <section id="privacy">
+      <div class="section-eyebrow" data-i18n="privEyebrow">Privacy First</div>
+      <h2 data-i18n="privH2">Privacy Policy</h2>
+      <div class="legal-card">
+        <p><strong data-i18n="privEffective"></strong></p>
+        <p data-i18n="privIntro"></p>
+        <h3 data-i18n="priv1H"></h3>
+        <p data-i18n="priv1P"></p>
+        <h3 data-i18n="priv2H"></h3>
+        <p data-i18n="priv2P"></p>
+        <h3 data-i18n="priv3H"></h3>
+        <p data-i18n="priv3P"></p>
+        <h3 data-i18n="priv4H"></h3>
+        <p data-i18n="priv4P"></p>
+        <h3 data-i18n="priv5H"></h3>
+        <p data-i18n="priv5P"></p>
+        <h3 data-i18n="priv6H"></h3>
+        <p data-i18n="priv6P"></p>
+      </div>
+    </section>
+
+    <section id="disclaimer">
+      <div class="section-eyebrow" id="terms" data-i18n="termsEyebrow">Terms &amp; Compliance</div>
+      <h2 data-i18n="termsH2">Terms of Use &amp; Legal Disclaimer</h2>
+      <div class="legal-card">
+        <h3 data-i18n="terms1H"></h3>
+        <p><span data-i18n="terms1P"></span> <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a></p>
+        <h3 data-i18n="terms2H"></h3>
+        <ul>
+          <li data-i18n="terms2Li1"></li>
+          <li data-i18n="terms2Li2"></li>
+          <li data-i18n="terms2Li3"></li>
+          <li data-i18n="terms2Li4"></li>
+        </ul>
+        <h3 data-i18n="terms3H"></h3>
+        <p data-i18n="terms3P"></p>
+        <h3 data-i18n="terms4H"></h3>
+        <p data-i18n="terms4P"></p>
+        <h3 data-i18n="terms5H"></h3>
+        <p data-i18n="terms5P"></p>
+
+        <div class="notice-box">
+          <span data-i18n="noticePre"></span><a class="support-nav" href="support.html"><strong data-i18n="noticeLink"></strong></a><span data-i18n="noticePost"></span><a href="mailto:support@vivi-french.app">support@vivi-french.app</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 ViVi French. <span data-i18n="footerRights">All rights reserved.</span></div>
+      <div class="footer-links">
+        <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+        <a href="#disclaimer" data-i18n="navLegal">Legal</a>
+        <a class="support-nav" href="support.html" data-i18n="navSupport">Support</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "vivi_french_web_lang";
+      const SUPPORTED = ["en", "zh", "zh-Hant", "ja", "ko"];
+      const HTML_LANG = { en: "en", zh: "zh-CN", "zh-Hant": "zh-Hant", ja: "ja", ko: "ko" };
+      const T = {
+        "en": {
+          "pageTitle": "ViVi French — Immersive French Travel & Language Journey",
+          "brandName": "ViVi French · Immersive Travel",
+          "navAbout": "About",
+          "navPass": "ViVi Pass",
+          "navPrivacy": "Privacy",
+          "navLegal": "Legal",
+          "navSupport": "Support",
+          "heroPill": "Carnet de Voyage · iOS App",
+          "heroH1": "Step into France. Speak Real French from Day One.",
+          "heroLead": "ViVi French turns French learning into a sunlit watercolor journey across France. Instead of sterile drills, wander through hand-painted landmarks from Paris to Provence, listen to natural native voices, decode silent letters and liaisons effortlessly, and collect stamped travel postcards—from complete beginner (A0) to confident everyday French (A2), ready for offline flights.",
+          "downloadCta": "Download on the App Store",
+          "downloadHint": "iPhone · iOS 18.0+ · Free to start in every city",
+          "stat1Num": "French Cities",
+          "stat1Lab": "Paris all the way to the Alps",
+          "stat2Num": "300 Stops",
+          "stat2Lab": "1,500+ bite-sized micro-lessons",
+          "stat3Lab": "Complete beginner to daily fluency",
+          "stat4Num": "Offline Ready",
+          "stat4Lab": "Downloadable city flight packs",
+          "featEyebrow": "What Makes ViVi French Different",
+          "featH2": "An Interactive Watercolor Journey, Not a Textbook",
+          "f1Title": "Real-Life Scene Theater & X-Ray Subtitles",
+          "f1Desc": "Every stop opens inside an authentic French setting—from ordering a croissant in Le Marais to riding the RER from CDG—with ambient soundscapes, clickable subtitles, and subtle visual cues for silent letters, liaisons, and nasal vowels.",
+          "f2Title": "Gentle Speaking & Phonetics Lab",
+          "f2Desc": "Practice French pronunciation at normal or slow speed with on-device speech recognition and a built-in Phonetics Lab tailored to your native language. Your voice recordings stay strictly on your iPhone.",
+          "f3Title": "Smart FSRS Review & Mini-Games",
+          "f3Desc": "Reinforce everyday French effortlessly with spaced-repetition flashcards, hands-free audio loops, Parisian number & café listening drills, and playful bakery mini-games.",
+          "f4Title": "Travel Journal & City Stamp Collection",
+          "f4Desc": "Earn custom watercolor city stamps as you progress, replay your own spoken French memories, and export keepsake postcards from every French region you explore.",
+          "citiesTitle": "Explore Iconic French Cities & Regions",
+          "citiesDesc": "Start free with the opening stop in every city, then download regional packs on demand for seamless offline learning across France:",
+          "citiesList": "Paris · Left Bank & Le Marais|Paris · Montmartre & Seine|Lyon|Loire Valley|Normandy & Mont-Saint-Michel|Brittany|Alsace|Provence|Marseille|Côte d'Azur|Toulouse & Carcassonne|Bordeaux|Annecy & The Alps",
+          "passEyebrow": "Transparent Pricing",
+          "passH2": "ViVi French Pass — All-France Access",
+          "passLead": "Try the first stop of every city free (including the first 2 micro-lessons), plus browse city artwork and original soundscapes. Unlock the entire French journey for less than a Parisian croissant a month:",
+          "p1Title": "Monthly Pass",
+          "p1Price": "$1.99",
+          "p1Unit": "/ month",
+          "p1Desc": "Flexible monthly access to iconic French cities, 300 stops, and offline city packs. Cancel anytime.",
+          "p2Badge": "Best Value · 7-Day Free Trial",
+          "p2Title": "Annual Pass",
+          "p2Price": "$19.99",
+          "p2Unit": "/ year",
+          "p2Desc": "Includes a 7-day free trial. Save 2 months compared to monthly billing—cancel anytime during the trial at zero charge.",
+          "p3Title": "Lifetime Pass",
+          "p3Price": "$49.99",
+          "p3Unit": "one-time",
+          "p3Desc": "Pay once for permanent access to all iconic French cities, offline flight packs, and future course updates.",
+          "priceFootnote": "* Reference prices shown; exact local pricing is automatically displayed in your currency by the Apple App Store prior to purchase confirmation.",
+          "privEyebrow": "Privacy First",
+          "privH2": "Privacy Policy",
+          "privEffective": "Effective Date: December 31, 2026",
+          "privIntro": "ViVi French is built with a strict privacy-by-design architecture. You do not need to create an account, and we do not collect or sell your personal information, integrate third-party advertising SDKs, or track you across other apps or websites.",
+          "priv1H": "1. Data Stored Locally on Your Device",
+          "priv1P": "Your learning progress, spaced-repetition review schedules, starred phrases, travel stamps, game progress, and optional voice recordings are stored locally on your device. Deleting the app removes this local data unless backed up through your own Apple iCloud or Finder device backup.",
+          "priv2H": "2. Microphone & Speech Recognition",
+          "priv2P": "When you opt into speaking practice or dialogue roleplay, ViVi French requests Microphone and Speech Recognition permissions solely to evaluate your French pronunciation. Your audio recordings remain exclusively on your device and are never uploaded to our servers. Where supported by iOS, French (fr-FR) speech recognition runs directly on-device; on devices without an on-device model cached, Apple's built-in Speech framework may process the recognition request under Apple's privacy terms.",
+          "priv3H": "3. Photo Library Access",
+          "priv3P": "ViVi French requests write-only Photo Library permission (Add Photos Only) strictly when you choose to save a generated watercolor travel postcard to your Photos. ViVi French cannot read, inspect, or browse your existing photo library.",
+          "priv4H": "4. On-Demand Course Content Downloads (CloudKit)",
+          "priv4P": "To keep the initial download lightweight while supporting offline travel, ViVi French downloads regional course packs (lessons, audio, and artwork) from Apple's public read-only CloudKit database. These requests only fetch public course assets and do not upload or associate any personal user data.",
+          "priv5H": "5. Purchases & Billing",
+          "priv5P": "All subscriptions and one-time purchases are processed securely by Apple via StoreKit 2. ViVi French does not access, collect, or store your payment card details or Apple Account credentials.",
+          "priv6H": "6. Children's Privacy & Contact",
+          "priv6P": "Because ViVi French collects no personal data, no personal information from children or adults is transmitted to us. If you have any questions about this Privacy Policy, please contact us at support@vivi-french.app.",
+          "termsEyebrow": "Terms & Compliance",
+          "termsH2": "Terms of Use & Legal Disclaimer",
+          "terms1H": "1. License & Apple Standard EULA",
+          "terms1P": "Your download and use of ViVi French are governed by these terms together with Apple's Standard Licensed Application End User License Agreement (Apple Standard EULA):",
+          "terms2H": "2. Auto-Renewable Subscriptions & Refunds",
+          "terms2Li1": "Payment is charged to your Apple Account upon confirmation of purchase (or at the end of any applicable 7-day free trial period).",
+          "terms2Li2": "Subscriptions automatically renew unless canceled at least 24 hours before the end of the current billing period.",
+          "terms2Li3": "You can manage or cancel your subscription at any time in iOS Settings → Apple Account → Subscriptions.",
+          "terms2Li4": "All refund requests are handled directly by Apple via reportaproblem.apple.com.",
+          "terms3H": "3. Independent Curriculum & Non-Affiliation Disclaimer",
+          "terms3P": "ViVi French is an independently created language-learning and cultural travel application. All stories, dialogues, characters, soundscapes, and watercolor illustrations are original works produced for educational purposes. References to CEFR proficiency levels (A0–A2) are provided solely as general self-study benchmarks. ViVi French is not affiliated with, endorsed by, or officially connected to any third-party textbook publisher, examination board (such as DELF/DALF), tourism authority, or municipal institution.",
+          "terms4H": "4. Educational & Travel Information Disclaimer",
+          "terms4P": "ViVi French is provided on an \"as is\" and \"as available\" basis for self-paced language learning and cultural enrichment. Ticket prices, metro lines, opening hours, and venue details depicted in learning scenes are illustrative only—always verify current schedules, fares, and local regulations when traveling in France.",
+          "terms5H": "5. Intellectual Property & Limitation of Liability",
+          "terms5P": "All application code, courseware, audio recordings, music compositions, and visual artwork included in ViVi French are protected by copyright laws. You may share exported personal travel postcards for non-commercial personal use, but you may not scrape, redistribute, resell, or reverse-engineer the app's content assets. To the maximum extent permitted by law, the developer shall not be liable for any indirect, incidental, or consequential damages arising from use of the app.",
+          "noticePre": "Need help with subscriptions, offline city packs, audio, or technical issues? Visit our ",
+          "noticeLink": "Technical Support & FAQ page",
+          "noticePost": " or email ",
+          "footerRights": "All rights reserved."
+        },
+        "zh": {
+          "pageTitle": "ViVi 法语 — 沉浸式法国旅行与法语学习应用",
+          "brandName": "ViVi 法语 · 沉浸旅行",
+          "navAbout": "应用介绍",
+          "navPass": "通行证",
+          "navPrivacy": "隐私政策",
+          "navLegal": "法务声明",
+          "navSupport": "技术支持",
+          "heroPill": "法国旅行手帐 · iOS 原生应用",
+          "heroH1": "步入法兰西，从第一天起开口说地道法语。",
+          "heroLead": "ViVi 法语把法语学习化作一场阳光灿烂的环法水彩漫游。告别枯燥题海，从巴黎玛黑区一路漫游至普罗旺斯与阿尔卑斯，聆听地道法语原声，用 X-Ray 透视活字幕轻松攻克静音字母与连诵，收集手绘城市印章与明信片——从零基础（A0）稳步吃透日常流利交流（A2），支持按需下载离线飞行包。",
+          "downloadCta": "前往 App Store 下载",
+          "downloadHint": "iPhone · iOS 18.0 及以上 · 每座城市均可免费启程",
+          "stat1Num": "环法名城",
+          "stat1Lab": "巴黎一路漫游至阿尔卑斯",
+          "stat2Num": "300 处实景",
+          "stat2Lab": "1,500+ 节 4 分钟沉浸微课",
+          "stat3Lab": "零基础系统吃透日常法语",
+          "stat4Num": "离线畅学",
+          "stat4Lab": "按城下载飞行包，断网可用",
+          "featEyebrow": "核心特色",
+          "featH2": "这是一场互动水彩旅行，而非冷冰冰的教科书",
+          "f1Title": "实景剧场与 X-Ray 透视活字幕",
+          "f1Desc": "每一站都发生在真实的法国地标之中——从戴高乐机场乘 RER 进城，到玛黑区百年面包房买可颂，配有街景声景、点词查义活字幕，并直观标注静音字母、强制连诵与鼻元音。",
+          "f2Title": "温和开口跟读与法语发音调音台",
+          "f2Desc": "支持原速与慢速精听，搭配专为母语者定制的法语发音调音台与端侧法语跟读反馈。你的录音严格保留在 iPhone 本地，绝不上传至开发者服务器。",
+          "f3Title": "FSRS 智能间隔复习与趣味互动",
+          "f3Desc": "结合 FSRS 科学间隔记忆算法、免看屏磨耳朵音频连播、数字听价与法式烘焙互动小游戏，在遗忘临界点轻松把实用法语句型留进长期记忆。",
+          "f4Title": "法国旅行手帐与全城印章册",
+          "f4Desc": "每完成一站即盖下专属手绘水彩印章，珍藏你的法语开口留声，并可随时导出高颜值法国旅行明信片分享留念。",
+          "citiesTitle": "漫游环法名城与经典大区",
+          "citiesDesc": "每座城市第 1 站均可免费开启试学，并可按需下载各城市离线内容包，开启横跨法兰西的语言之旅：",
+          "citiesList": "巴黎 · 左岸与玛黑区|巴黎 · 蒙马特与塞纳|里昂|卢瓦尔河谷|诺曼底与圣米歇尔山|布列塔尼|阿尔萨斯|普罗旺斯|马赛|蔚蓝海岸|图卢兹与卡尔卡松|波尔多|安纳西与阿尔卑斯",
+          "passEyebrow": "亲民透明定价",
+          "passH2": "ViVi 法语通行证 — 全法国畅游权益",
+          "passLead": "每座城市第 1 站（含前 2 节完整微课）与全部城市水彩封面均可免费体验。每月不到一块巴黎可颂的价格，即可畅游环法名城 300 处实景：",
+          "p1Title": "连续包月",
+          "p1Price": "¥6",
+          "p1Unit": "/ 月",
+          "p1Desc": "按月灵活解锁环法名城、300 处实景与离线飞行包，随时可在系统设置取消。",
+          "p2Badge": "最划算 · 含 7 天免费试用",
+          "p2Title": "连续包年",
+          "p2Price": "¥48",
+          "p2Unit": "/ 年",
+          "p2Desc": "先享 7 天免费试用，全年畅游环法名城；试用期结束前取消不扣任何费用。",
+          "p3Title": "终身通行证",
+          "p3Price": "¥148",
+          "p3Unit": "一次买断",
+          "p3Desc": "一次买断无自动续费，永久畅享环法名城、离线飞行包及后续课程更新。",
+          "priceFootnote": "* 以上为中国大陆区参考价（美区基准 $1.99/月 · $19.99/年 · $49.99 买断），实际结算金额由 Apple App Store 按您所在国家/地区货币在确认购买前准确展示。",
+          "privEyebrow": "隐私保护",
+          "privH2": "隐私政策",
+          "privEffective": "生效日期：2026 年 12 月 31 日",
+          "privIntro": "ViVi 法语坚持「隐私优先」的端侧架构设计。您无需注册登录账号，我们不会收集或出售您的个人身份信息，不接入任何第三方广告 SDK，也不进行跨 App 或跨网站追踪。",
+          "priv1H": "1. 本地学习数据存储",
+          "priv1P": "您的学习进度、FSRS 间隔复习记录、收藏词句、旅行印章、互动游戏进度及可选的跟读录音，均完全保存在您的 iPhone 本地设备中。卸载应用将同步清除本地数据（您自行开启的 Apple iCloud 或 Finder 整机备份除外）。",
+          "priv2H": "2. 麦克风与语音识别权限",
+          "priv2P": "仅当您主动使用法语跟读或实景配音功能时，ViVi 法语会申请麦克风与语音识别权限，专门用于评估您的法语发音。您的录音严格保留在本机，绝不上传至我们的服务器。在系统支持的情况下优先采用 iOS 端侧离线法语（fr-FR）语音识别；若设备未缓存端侧模型，将由 Apple 系统内置语音识别框架在 Apple 隐私条款下完成识别。",
+          "priv3H": "3. 相册单向写入权限",
+          "priv3P": "仅当您主动点击将手绘法国旅行明信片保存到系统相册时，ViVi 法语会申请「仅添加照片」写入权限，绝不会读取、扫描或浏览您相册中的任何现有照片。",
+          "priv4H": "4. 城市离线内容包按需下载（CloudKit）",
+          "priv4P": "为兼顾轻量化安装与长途飞行断网学习，ViVi 法语通过 Apple 官方 CloudKit 公共只读数据库按需分发各城市课件、音频与插画包。该过程仅拉取公共只读课程资源，绝不上传或关联任何个人用户数据。",
+          "priv5H": "5. 内购与账单安全",
+          "priv5P": "全部订阅与一次性买断交易均通过 Apple 原生 StoreKit 2 安全完成，ViVi 法语不接触、不收集也不存储您的支付卡信息或 Apple 账户凭据。",
+          "priv6H": "6. 儿童隐私与联系方式",
+          "priv6P": "由于 ViVi 法语不收集任何个人身份信息，我们不会向服务器传输包括儿童在内的任何用户个人数据。如对本隐私政策有任何疑问，请联系 support@vivi-french.app。",
+          "termsEyebrow": "条款与免责",
+          "termsH2": "使用条款与法务免责声明",
+          "terms1H": "1. 许可协议与 Apple 标准 EULA",
+          "terms1P": "您对 ViVi 法语的下载与使用同时受本条款与 Apple《标准许可应用程序最终用户许可协议》（Apple Standard EULA）约束：",
+          "terms2H": "2. 自动续费订阅与退款说明",
+          "terms2Li1": "确认购买后（或 7 天免费试用期结束后），费用将直接从您的 Apple 账户扣除。",
+          "terms2Li2": "如未在当前订阅周期结束前至少 24 小时取消，订阅将自动按相同周期续订。",
+          "terms2Li3": "您随时可在 iPhone「设置 → Apple 账户 → 订阅」中管理或取消订阅。",
+          "terms2Li4": "所有退款申请均由 Apple 官方统一处理，请访问 reportaproblem.apple.com。",
+          "terms3H": "3. 独立原创课程与无从属关系声明",
+          "terms3P": "ViVi 法语是一款完全独立创作的法语学习与文化旅行应用。应用内的全部剧情故事、对话脚本、角色设定、声景音乐与水彩插画均为独立原创教育内容。提及的欧洲语言共同参考框架（CEFR A0–A2）仅作为通用自学难度参考。ViVi 法语与任何第三方教材出版社、官方语言考试机构（如 DELF/DALF）、旅游局或市政机构均无隶属、合作或背书关系。",
+          "terms4H": "4. 教育与旅行信息免责声明",
+          "terms4P": "本应用按「现状」提供用于自主语言学习与文化体验，不承诺特定考试成绩或掌握时长。场景中出现的票价、地铁线路、开放时间与场馆信息均为教学情境示意，实际赴法旅行时请以当地最新官方公告与实时票务为准。",
+          "terms5H": "5. 知识产权与责任限制",
+          "terms5P": "ViVi 法语所含全部程序代码、课件体系、语音音频、音乐作品及美术插画均受著作权法保护。欢迎在个人非商业场景下分享导出的旅行明信片，严禁对应用内音视图资源进行批量抓取、二次分发、商业转售或逆向工程。在适用法律允许的最大范围内，开发者不对因使用本应用产生的任何间接或附带损失承担责任。",
+          "noticePre": "遇到订阅恢复、城市包下载、发音识别或使用疑问？请前往 ",
+          "noticeLink": "技术支持与常见问题中心",
+          "noticePost": "，或发邮件至 ",
+          "footerRights": "保留所有权利。"
+        },
+        "zh-Hant": {
+          "pageTitle": "ViVi 法語 — 沉浸式法國旅行與法語學習應用",
+          "brandName": "ViVi 法語 · 沉浸旅行",
+          "navAbout": "應用介紹",
+          "navPass": "通行證",
+          "navPrivacy": "隱私權政策",
+          "navLegal": "法務聲明",
+          "navSupport": "技術支援",
+          "heroPill": "法國旅行手帳 · iOS 原生應用",
+          "heroH1": "步入法蘭西，從第一天起開口說道地法語。",
+          "heroLead": "ViVi 法語將法語學習化作一場陽光燦爛的環法水彩漫遊。告別枯燥題海，從巴黎瑪黑區一路漫遊至普羅旺斯與阿爾卑斯，聆聽道地法語原聲，透過 X-Ray 透視活字幕輕鬆掌握靜音字母與連誦，收集手繪城市印章與明信片——從零基礎（A0）穩步扎實日常交流（A2），支援按需下載離線飛行包。",
+          "downloadCta": "前往 App Store 下載",
+          "downloadHint": "iPhone · iOS 18.0 及以上 · 每座城市皆可免費啟程",
+          "stat1Num": "環法名城",
+          "stat1Lab": "巴黎一路漫遊至阿爾卑斯",
+          "stat2Num": "300 處實景",
+          "stat2Lab": "1,500+ 節 4 分鐘沉浸微課",
+          "stat3Lab": "零基礎系統吃透日常法語",
+          "stat4Num": "離線暢學",
+          "stat4Lab": "按城下載飛行包，斷網可用",
+          "featEyebrow": "核心特色",
+          "featH2": "這是一場互動水彩旅行，而非冷冰冰的教科書",
+          "f1Title": "實景劇場與 X-Ray 透視活字幕",
+          "f1Desc": "每一站都發生在真實的法國地標之中——從戴高樂機場搭乘 RER 進城，到瑪黑區百年麵包坊買可頌，配有街景聲景、點詞查義活字幕，並直觀標註靜音字母、強制連誦與鼻母音。",
+          "f2Title": "溫和開口跟讀與法語發音調音台",
+          "f2Desc": "支援原速與慢速精聽，搭配專為母語者量身打造的法語發音調音台與端側法語跟讀回饋。您的錄音嚴格保留在 iPhone 本機，絕不上傳至開發者伺服器。",
+          "f3Title": "FSRS 智慧間隔複習與趣味互動",
+          "f3Desc": "結合 FSRS 科學間隔記憶演算法、免看螢幕磨耳朵音訊連播、數字聽價與法式烘焙互動小遊戲，在遺忘臨界點輕鬆將實用句型存入長期記憶。",
+          "f4Title": "法國旅行手帳與全城印章冊",
+          "f4Desc": "每完成一站即蓋下專屬手繪水彩印章，珍藏您的法語開口留聲，並可隨時匯出高質感法國旅行明信片分享留念。",
+          "citiesTitle": "漫遊環法名城與經典大區",
+          "citiesDesc": "每座城市第 1 站皆可免費開啟試學，並可按需下載各城市離線內容包，展開橫跨法蘭西的語言之旅：",
+          "citiesList": "巴黎 · 左岸與瑪黑區|巴黎 · 蒙馬特與塞納|里昂|羅亞爾河谷|諾曼第與聖米歇爾山|布列塔尼|亞爾薩斯|普羅旺斯|馬賽|蔚藍海岸|土魯斯與卡爾卡頌|波爾多|安錫與阿爾卑斯",
+          "passEyebrow": "親民透明定價",
+          "passH2": "ViVi 法語通行證 — 全法國暢遊權益",
+          "passLead": "每座城市第 1 站（含前 2 節完整微課）與全部城市水彩封面皆可免費體驗。每月不到一塊巴黎可頌的價格，即可暢遊環法名城 300 處實景：",
+          "p1Title": "月度通行證",
+          "p1Price": "NT$60",
+          "p1Unit": "/ 月",
+          "p1Desc": "按月彈性解鎖環法名城、300 處實景與離線飛行包，隨時可於系統設定取消。",
+          "p2Badge": "最超值 · 含 7 天免費試用",
+          "p2Title": "年度通行證",
+          "p2Price": "NT$660",
+          "p2Unit": "/ 年",
+          "p2Desc": "先享 7 天免費試用，全年暢遊環法名城；試用期結束前取消不收取任何費用。",
+          "p3Title": "終身通行證",
+          "p3Price": "NT$1,690",
+          "p3Unit": "一次買斷",
+          "p3Desc": "一次買斷無自動續訂，永久暢享環法名城、離線飛行包與後續課程更新。",
+          "priceFootnote": "* 以上為參考價，各國家／地區的實際結算金額將由 Apple App Store 依當地貨幣於確認購買前清楚顯示。",
+          "privEyebrow": "隱私保護",
+          "privH2": "隱私權政策",
+          "privEffective": "生效日期：2026 年 12 月 31 日",
+          "privIntro": "ViVi 法語堅持「隱私優先」的端側架構設計。您無需註冊登入帳號，我們不會收集或出售您的個人身分資訊，不接入任何第三方廣告 SDK，亦不進行跨 App 或跨網站追蹤。",
+          "priv1H": "1. 本機學習資料儲存",
+          "priv1P": "您的學習進度、FSRS 間隔複習紀錄、收藏詞句、旅行印章、互動遊戲進度及選用之跟讀錄音，皆完全儲存於您的 iPhone 本機裝置中。解除安裝應用程式將同步清除本機資料（您自行開啟的 Apple iCloud 或 Finder 裝置備份除外）。",
+          "priv2H": "2. 麥克風與語音辨識權限",
+          "priv2P": "僅當您主動使用法語跟讀或實景配音功能時，ViVi 法語才會請求麥克風與語音辨識權限，專門用於評估您的法語發音。您的錄音嚴格保留在本機，絕不上傳至我們的伺服器。在系統支援的情況下優先採用 iOS 端側離線法語（fr-FR）語音辨識；若裝置未快取端側模型，將由 Apple 系統內建語音辨識框架依 Apple 隱私權條款完成辨識。",
+          "priv3H": "3. 相簿單向寫入權限",
+          "priv3P": "僅當您主動點擊將手繪法國旅行明信片儲存至系統相簿時，ViVi 法語才會請求「僅新增照片」寫入權限，絕不會讀取、掃描或瀏覽您相簿中的任何現有照片。",
+          "priv4H": "4. 城市離線內容包按需下載（CloudKit）",
+          "priv4P": "為兼顧輕量化安裝與長途飛行離線學習，ViVi 法語透過 Apple 官方 CloudKit 公共唯讀資料庫按需分發各城市課件、音訊與插畫包。此過程僅下載公共唯讀課程資源，絕不上傳或關聯任何個人使用者資料。",
+          "priv5H": "5. 內購與帳單安全",
+          "priv5P": "所有訂閱與一次性買斷交易皆透過 Apple 原生 StoreKit 2 安全完成，ViVi 法語不接觸、不收集亦不儲存您的付款卡資訊或 Apple 帳號憑證。",
+          "priv6H": "6. 兒童隱私與聯絡方式",
+          "priv6P": "由於 ViVi 法語不收集任何個人身分資訊，我們不會向伺服器傳輸包括兒童在內的任何使用者個人資料。如對本隱私權政策有任何疑問，請聯絡 support@vivi-french.app。",
+          "termsEyebrow": "條款與免責",
+          "termsH2": "使用條款與法務免責聲明",
+          "terms1H": "1. 授權協議與 Apple 標準 EULA",
+          "terms1P": "您對 ViVi 法語的下載與使用同時受本條款與 Apple《標準授權應用程式最終使用者授權協議》（Apple Standard EULA）約束：",
+          "terms2H": "2. 自動續訂與退款說明",
+          "terms2Li1": "確認購買後（或 7 天免費試用期結束後），費用將直接從您的 Apple 帳號扣除。",
+          "terms2Li2": "若未於當前訂閱週期結束前至少 24 小時取消，訂閱將自動依相同週期續訂。",
+          "terms2Li3": "您隨時可在 iPhone「設定 → Apple 帳號 → 訂閱項目」中管理或取消訂閱。",
+          "terms2Li4": "所有退款申請均由 Apple 官方統一處理，請造訪 reportaproblem.apple.com。",
+          "terms3H": "3. 獨立原創課程與無從屬關係聲明",
+          "terms3P": "ViVi 法語是一款完全獨立創作的法語學習與文化旅行應用程式。應用程式內的全部劇情故事、對話腳本、角色設定、聲景音樂與水彩插畫均為獨立原創教育內容。提及的歐洲語言共同參考架構（CEFR A0–A2）僅作通用自學難度參考。ViVi 法語與任何第三方教材出版社、官方語言檢定機構（如 DELF/DALF）、旅遊局或市政單位皆無隸屬、合作或背書關係。",
+          "terms4H": "4. 教育與旅行資訊免責聲明",
+          "terms4P": "本應用程式依「現狀」提供用於自主語言學習與文化體驗，不保證特定檢定成績或學習時長。場景中出現的票價、地鐵路線、開放時間與場館資訊皆為教學情境示意，實際赴法旅行時請以當地最新官方公告與即時票務為準。",
+          "terms5H": "5. 智慧財產權與責任限制",
+          "terms5P": "ViVi 法語所含全部程式碼、課件體系、語音音訊、音樂作品及美術插畫均受著作權法保護。歡迎於個人非商業情境下分享匯出的旅行明信片，嚴禁對應用程式內音視圖資源進行批次抓取、二次分發、商業轉售或逆向工程。在適用法律允許的最大範圍內，開發者不對因使用本應用程式產生的任何間接或附帶損失承擔責任。",
+          "noticePre": "遇到訂閱恢復、城市包下載、發音辨識或使用疑問？請前往 ",
+          "noticeLink": "技術支援與常見問題中心",
+          "noticePost": "，或寄信至 ",
+          "footerRights": "保留所有權利。"
+        },
+        "ja": {
+          "pageTitle": "ViVi フランス語 — 水彩で巡るフランス旅行＆語学アプリ",
+          "brandName": "ViVi フランス語 · 旅する語学",
+          "navAbout": "概要",
+          "navPass": "パス",
+          "navPrivacy": "プライバシー",
+          "navLegal": "法的事項",
+          "navSupport": "サポート",
+          "heroPill": "旅のスケッチブック · iOSアプリ",
+          "heroH1": "フランスへ一歩踏み出そう。初日から本物のフランス語を話す。",
+          "heroLead": "ViVi フランス語は、フランス語学習を陽光あふれるフランス水彩の旅へと変えます。パリ・マレ地区からプロヴァンス、アルプスまで手描きの名所を巡り、自然なネイティブ音声と黙字・リエゾンが見えるX-Ray字幕で楽しく習得。完全初心者（A0）から日常会話（A2）まで、オフライン用都市パックでフライト中も快適に学べます。",
+          "downloadCta": "App Storeからダウンロード",
+          "downloadHint": "iPhone · iOS 18.0以降 · 全都市で無料体験スタート",
+          "stat1Num": "フランス名都市",
+          "stat1Lab": "パリからアルプスまで縦断",
+          "stat2Num": "300のスポット",
+          "stat2Lab": "1,500以上の短編マイクロレッスン",
+          "stat3Lab": "ゼロから日常会話まで体系的に習得",
+          "stat4Num": "オフライン対応",
+          "stat4Lab": "都市別フライトパックをダウンロード可能",
+          "featEyebrow": "ViVi フランス語が選ばれる理由",
+          "featH2": "教科書ではなく、インタラクティブな水彩画の旅",
+          "f1Title": "リアルシーン劇場＆X-Ray字幕",
+          "f1Desc": "シャルル・ド・ゴール空港からのRER乗車やマレ地区のパン屋での注文など、本場のフランスを舞台に展開。環境音やタップ辞書のほか、発音しない文字・リエゾン・鼻母音を視覚的にサポートします。",
+          "f2Title": "やさしい発音練習＆発音チューナー",
+          "f2Desc": "通常速度・スロー速度でのリスニングに加え、母語に合わせた発音ガイドとオンデバイス音声認識で無理なく発話練習。録音データはiPhone内にのみ保存され、開発者サーバーへ送信されません。",
+          "f3Title": "FSRSスマート復習＆ミニゲーム",
+          "f3Desc": "間隔反復アルゴリズム（FSRS）によるフラッシュカード、ハンズフリー音声ループ、フランス特有の数字聞き取りやベーカリーのミニゲームで楽しく定着させます。",
+          "f4Title": "トラベルジャーナル＆都市スタンプ帳",
+          "f4Desc": "各スポットをクリアするごとに水彩都市スタンプを獲得。自分の発話記録を振り返り、旅の記念ポストカードを書き出して保存・共有できます。",
+          "citiesTitle": "フランス各地の名都市・地域を巡る",
+          "citiesDesc": "すべての都市の最初のスポットを無料で体験可能。必要に応じて都市パックをダウンロードし、フランス全土をオフラインで旅しましょう：",
+          "citiesList": "パリ・左岸＆マレ|パリ・モンマルトル＆セーヌ|リヨン|ロワール渓谷|ノルマンディー＆モン・サン＝ミシェル|ブルターニュ|アルザス|プロヴァンス|マルセイユ|コート・ダジュール|トゥールーズ＆カルカソンヌ|ボルドー|アヌシー＆アルプス",
+          "passEyebrow": "明瞭な料金プラン",
+          "passH2": "ViVi フランス語パス — フランス全土アンロック",
+          "passLead": "各都市の最初のスポット（最初の2レッスン）と全都市の水彩アート・環境音は無料で体験できます。パリのクロワッサン1個分未満の月額で全300スポットを解放：",
+          "p1Title": "月額パス",
+          "p1Price": "¥300",
+          "p1Unit": "/ 月",
+          "p1Desc": "フランス各地の名都市・300スポットとオフライン都市パックへ柔軟にアクセス。いつでもキャンセル可能。",
+          "p2Badge": "一番お得 · 7日間無料トライアル",
+          "p2Title": "年間パス",
+          "p2Price": "¥3,000",
+          "p2Unit": "/ 年",
+          "p2Desc": "7日間の無料トライアル付き。月額プランよりお得に1年間学び放題（トライアル期間中のキャンセルは無料）。",
+          "p3Title": "買い切りパス",
+          "p3Price": "¥7,500",
+          "p3Unit": "一回払い",
+          "p3Desc": "一度のお支払いでフランス各地の名都市、オフラインフライトパック、今後のコース更新に永久アクセス。",
+          "priceFootnote": "※ 表示価格は参考価格です（米国基準 $1.99/月・$19.99/年・$49.99 買い切り）。実際のお支払い金額は購入確認時に Apple App Store にてお住まいの地域の通貨で表示されます。",
+          "privEyebrow": "プライバシー第一",
+          "privH2": "プライバシーポリシー",
+          "privEffective": "発効日：2026年12月31日",
+          "privIntro": "ViVi フランス語は厳格なプライバシー・バイ・デザイン設計を採用しています。アカウント登録は不要であり、個人情報の収集・販売、サードパーティ広告SDKの導入、他アプリ・ウェブサイトを横断したトラッキングは一切行いません。",
+          "priv1H": "1. デバイス内にローカル保存されるデータ",
+          "priv1P": "学習進捗、FSRS復習スケジュール、お気に入りフレーズ、旅のスタンプ、ミニゲーム進捗、および任意の発話録音はすべてお使いのiPhone内にのみ保存されます。アプリを削除するとローカルデータも削除されます（ご自身のiCloudまたはFinderバックアップを除く）。",
+          "priv2H": "2. マイクと音声認識へのアクセス",
+          "priv2P": "発音練習やロールプレイを使用する際のみ、フランス語の発音評価を目的としてマイクおよび音声認識の許可を求めます。録音データが開発者サーバーへアップロードされることはありません。iOSが対応している場合はオンデバイスのオフラインフランス語（fr-FR）認識を優先し、端末にモデルがない場合はApple標準のSpeechフレームワークがAppleのプライバシー規約のもとで処理します。",
+          "priv3H": "3. 写真ライブラリへのアクセス",
+          "priv3P": "生成された水彩旅行ポストカードを「写真」に保存する操作を行った場合のみ、「写真を追加のみ」の書き込み権限を求めます。既存の写真を読み取ったり閲覧したりすることは一切ありません。",
+          "priv4H": "4. 都市コンテンツパックのオンデマンド配信（CloudKit）",
+          "priv4P": "初回アプリ容量を抑えつつオフライン学習を実現するため、各都市のレッスン・音声・アートパックはApple公式のCloudKitパブリック読み取り専用データベースから配信されます。この通信は公開コースデータの取得のみを行い、ユーザーの個人情報を送信または関連付けることはありません。",
+          "priv5H": "5. 購入と請求",
+          "priv5P": "すべてのサブスクリプションおよび買い切り購入はAppleのStoreKit 2により安全に処理されます。ViVi フランス語がお客様の決済情報やApple Accountの認証情報を収集・保存することはありません。",
+          "priv6H": "6. お子様のプライバシーとお問い合わせ",
+          "priv6P": "ViVi フランス語は個人情報を一切収集しないため、お子様を含むすべてのユーザーの個人データが当社へ送信されることはありません。プライバシーに関するお問い合わせは support@vivi-french.app までご連絡ください。",
+          "termsEyebrow": "利用規約とコンプライアンス",
+          "termsH2": "利用規約および法的免責事項",
+          "terms1H": "1. ライセンスおよびApple標準EULA",
+          "terms1P": "ViVi フランス語のご利用には、本規約およびAppleの標準ライセンスアプリケーションエンドユーザー使用許諾契約（Apple Standard EULA）が適用されます：",
+          "terms2H": "2. 自動更新サブスクリプションと返金",
+          "terms2Li1": "購入確定時（または7日間無料トライアル終了時）にApple Accountへ課金されます。",
+          "terms2Li2": "現在の契約期間終了の24時間前までにキャンセルしない限り、サブスクリプションは同一期間で自動更新されます。",
+          "terms2Li3": "管理・キャンセルはいつでも iPhoneの「設定」→「Apple Account」→「サブスクリプション」から行えます。",
+          "terms2Li4": "返金申請はすべてApple公式（reportaproblem.apple.com）にて直接受け付けられます。",
+          "terms3H": "3. 独立制作カリキュラムおよび非提携免責",
+          "terms3P": "ViVi フランス語は独立して制作された語学・文化旅行アプリです。アプリ内のストーリー、会話、キャラクター、環境音、水彩イラストはすべて教育目的のオリジナル作品です。CEFR（A0〜A2）の表記は一般的な自習レベルの目安であり、特定の出版社、公式試験機関（DELF/DALF等）、観光局、自治体とは一切提携・関係ありません。",
+          "terms4H": "4. 教育・旅行情報に関する免責事項",
+          "terms4P": "本アプリは自主学習および文化体験のために「現状のまま」提供され、特定の試験合格や習得期間を保証するものではありません。シーン内に登場する運賃、路線、営業時間等は学習用の演出であり、実際のフランス旅行時は最新の公式情報をご確認ください。",
+          "terms5H": "5. 知的財産権および責任の制限",
+          "terms5P": "本アプリに含まれるすべてのコード、教材、音声、音楽、イラストは著作権法により保護されています。書き出した旅行ポストカードの個人・非商用での共有は歓迎しますが、アプリ内素材の無断抽出、再配布、商用転売、リバースエンジニアリングは禁止します。適用法で許容される最大限の範囲において、開発者は本アプリの利用に起因する間接的・付随的損害について責任を負いません。",
+          "noticePre": "サブスクリプションの復元、都市パックのダウンロード、音声や不具合についてお困りですか？ ",
+          "noticeLink": "テクニカルサポート＆よくある質問",
+          "noticePost": " をご覧いただくか、メールでお問い合わせください：",
+          "footerRights": "All rights reserved."
+        },
+        "ko": {
+          "pageTitle": "ViVi 프랑스어 — 수채화로 떠나는 프랑스 여행 & 어학 앱",
+          "brandName": "ViVi 프랑스어 · 몰입 여행",
+          "navAbout": "소개",
+          "navPass": "패스",
+          "navPrivacy": "개인정보처리방침",
+          "navLegal": "법적 고지",
+          "navSupport": "고객지원",
+          "heroPill": "프랑스 여행 수첩 · iOS 네이티브 앱",
+          "heroH1": "프랑스로 한 걸음. 첫날부터 진짜 프랑스어를 말하세요.",
+          "heroLead": "ViVi 프랑스어는 프랑스어 학습을 햇살 가득한 프랑스 수채화 여행으로 바꿉니다. 파리 마레 지구에서 프로방스와 알프스까지 손그림 명소를 거닐며 자연스러운 원어민 음성을 듣고, X-Ray 자막으로 묵음과 연음을 직관적으로 익히세요. 완전 초급(A0)부터 일상 회화(A2)까지, 오프라인 도시 팩으로 비행 중에도 끊김 없이 학습할 수 있습니다.",
+          "downloadCta": "App Store에서 다운로드",
+          "downloadHint": "iPhone · iOS 18.0 이상 · 모든 도시 무료 체험 시작",
+          "stat1Num": "프랑스 명도시",
+          "stat1Lab": "파리에서 알프스까지 종단",
+          "stat2Num": "300개 명소",
+          "stat2Lab": "1,500+개의 짧은 몰입 레슨",
+          "stat3Lab": "입문부터 일상 회화까지 체계적 완성",
+          "stat4Num": "오프라인 지원",
+          "stat4Lab": "도시별 오프라인 비행 팩 다운로드",
+          "featEyebrow": "ViVi 프랑스어만의 특별함",
+          "featH2": "딱딱한 교과서가 아닌, 인터랙티브 수채화 여행",
+          "f1Title": "실제 현장 극장 & X-Ray 투시 자막",
+          "f1Desc": "샤를 드 골 공항 RER 탑승부터 마레 지구 빵집에서 크루아상 주문까지 실제 프랑스 명소를 배경으로 펼쳐집니다. 현장 앰비언트 사운드, 단어 탭 사전과 함께 묵음·연음·비모음을 직관적으로 표시합니다.",
+          "f2Title": "부담 없는 말하기 연습 & 발음 튜너",
+          "f2Desc": "보통/느린 속도 듣기와 모국어에 맞춘 발음 가이드, 온디바이스 프랑스어 음성 인식을 제공합니다. 사용자의 녹음은 iPhone 기기 내부에만 저장되며 개발자 서버로 전송되지 않습니다.",
+          "f3Title": "FSRS 스마트 복습 & 미니게임",
+          "f3Desc": "FSRS 간격 반복 플래시카드, 핸즈프리 오디오 반복 재생, 프랑스 숫자 듣기 및 베이커리 미니게임으로 실용 표현을 자연스럽게 장기 기억에 정착시킵니다.",
+          "f4Title": "프랑스 여행 일지 & 도시 스탬프북",
+          "f4Desc": "명소를 완료할 때마다 맞춤 수채화 도시 스탬프를 수집하고, 직접 말한 프랑스어 음성 기록을 다시 들으며, 기념 엽서를 이미지로 내보낼 수 있습니다.",
+          "citiesTitle": "프랑스 전역의 명도시와 지역 탐험",
+          "citiesDesc": "모든 도시의 첫 번째 명소를 무료로 시작하고, 필요에 따라 도시별 오프라인 팩을 다운로드해 프랑스 전역을 여행하세요:",
+          "citiesList": "파리 · 좌안 & 마레|파리 · 몽마르트르 & 센강|리옹|루아르 계곡|노르망디 & 몽생미셸|브르타뉴|알자스|프로방스|마르세유|코트다쥐르|툴루즈 & 카르카손|보르도|안시 & 알프스",
+          "passEyebrow": "투명한 요금제",
+          "passH2": "ViVi 프랑스어 패스 — 프랑스 전역 무제한 이용",
+          "passLead": "모든 도시의 첫 번째 명소(첫 2개 레슨 포함)와 도시 수채화 커버, 오리지널 사운드스케이프를 무료로 체험해 보세요. 한 달에 파리 크루아상 하나 가격 미만으로 프랑스 전역을 잠금 해제할 수 있습니다:",
+          "p1Title": "월간 패스",
+          "p1Price": "₩3,000",
+          "p1Unit": "/ 월",
+          "p1Desc": "프랑스 전역의 명도시, 300개 명소 및 오프라인 도시 팩을 유연하게 월 단위로 이용. 언제든 취소 가능.",
+          "p2Badge": "가장 알뜰 · 7일 무료 체험",
+          "p2Title": "연간 패스",
+          "p2Price": "₩29,000",
+          "p2Unit": "/ 년",
+          "p2Desc": "7일 무료 체험 포함. 월간 결제 대비 더 경제적으로 1년간 학습(체험 기간 중 취소 시 무료).",
+          "p3Title": "평생 패스",
+          "p3Price": "₩75,000",
+          "p3Unit": "일회성 결제",
+          "p3Desc": "단 한 번 결제로 프랑스 전역의 명도시, 오프라인 비행 팩, 향후 코스 업데이트를 평생 소장하세요.",
+          "priceFootnote": "* 표시된 가격은 참고 가격이며(미국 기준 $1.99/월 · $19.99/년 · $49.99 평생), 실제 결제 금액은 구매 확정 전 Apple App Store에서 현지 통화로 정확히 표시됩니다.",
+          "privEyebrow": "개인정보 보호 우선",
+          "privH2": "개인정보처리방침",
+          "privEffective": "시행일: 2026년 12월 31일",
+          "privIntro": "ViVi 프랑스어는 엄격한 프라이버시 바이 디자인(Privacy-by-Design) 아키텍처로 설계되었습니다. 별도 계정 가입이 필요 없으며, 개인정보를 수집·판매하거나 제3자 광고 SDK를 탑재하거나 타 앱·웹사이트 간 추적을 수행하지 않습니다.",
+          "priv1H": "1. 기기에 로컬 저장되는 데이터",
+          "priv1P": "학습 진행도, FSRS 복습 일정, 즐겨찾기 표현, 여행 스탬프, 미니게임 기록 및 선택적 음성 녹음은 모두 사용자의 iPhone 기기에만 로컬 저장됩니다. 앱을 삭제하면 로컬 데이터도 함께 제거됩니다(사용자의 Apple iCloud 또는 Finder 기기 백업 제외).",
+          "priv2H": "2. 마이크 및 음성 인식 권한",
+          "priv2P": "말하기 연습이나 롤플레이 기능을 직접 사용할 때만 프랑스어 발음 평가를 위해 마이크와 음성 인식 권한을 요청합니다. 녹음 파일은 기기 내부에만 보관되며 개발자 서버로 업로드되지 않습니다. iOS에서 지원하는 경우 온디바이스 오프라인 프랑스어(fr-FR) 인식을 우선 사용하며, 온디바이스 모델이 없는 기기에서는 Apple의 기본 Speech 프레임워크가 Apple 개인정보 보호 정책에 따라 처리합니다.",
+          "priv3H": "3. 사진 보관함 접근 권한",
+          "priv3P": "생성된 수채화 여행 엽서를 사진 앱에 저장할 때만 쓰기 전용(사진 추가만 허용) 권한을 요청합니다. ViVi 프랑스어는 기존 사진 보관함을 읽거나 탐색할 수 없습니다.",
+          "priv4H": "4. 온디맨드 도시 콘텐츠 팩 다운로드(CloudKit)",
+          "priv4P": "초기 설치 용량을 가볍게 유지하면서 오프라인 여행 학습을 지원하기 위해, 각 도시의 레슨·오디오·아트워크 팩은 Apple의 공식 CloudKit 공개 읽기 전용 데이터베이스에서 다운로드됩니다. 이 과정은 공개 코스 에셋만 수신하며 개인 사용자 데이터를 업로드하거나 연동하지 않습니다.",
+          "priv5H": "5. 결제 및 청구",
+          "priv5P": "모든 구독 및 일회성 구매는 Apple의 StoreKit 2를 통해 안전하게 처리됩니다. ViVi 프랑스어는 결제 카드 정보나 Apple 계정 자격 증명을 수집하거나 저장하지 않습니다.",
+          "priv6H": "6. 아동 개인정보 보호 및 문의처",
+          "priv6P": "ViVi 프랑스어는 어떠한 개인정보도 수집하지 않으므로 아동을 포함한 사용자의 개인 데이터가 당사로 전송되지 않습니다. 개인정보 관련 문의는 support@vivi-french.app으로 이메일을 보내 주세요.",
+          "termsEyebrow": "이용약관 및 준수 사항",
+          "termsH2": "이용약관 및 법적 면책 조항",
+          "terms1H": "1. 라이선스 및 Apple 표준 EULA",
+          "terms1P": "ViVi 프랑스어의 다운로드 및 이용에는 본 약관과 함께 Apple의 표준 라이선스 애플리케이션 최종 사용자 라이선스 계약(Apple Standard EULA)이 적용됩니다:",
+          "terms2H": "2. 자동 갱신 구독 및 환불",
+          "terms2Li1": "구매 확정 시(또는 7일 무료 체험 기간 종료 시) Apple 계정으로 요금이 청구됩니다.",
+          "terms2Li2": "현재 결제 기간이 종료되기 최소 24시간 전에 취소하지 않으면 구독이 동일한 주기로 자동 갱신됩니다.",
+          "terms2Li3": "iOS 설정 → Apple 계정 → 구독에서 언제든지 구독을 관리하거나 취소할 수 있습니다.",
+          "terms2Li4": "모든 환불 요청은 Apple 공식 채널(reportaproblem.apple.com)을 통해 직접 처리됩니다.",
+          "terms3H": "3. 독립 제작 커리큘럼 및 비제휴 고지",
+          "terms3P": "ViVi 프랑스어는 독립적으로 제작된 어학·문화 여행 앱입니다. 앱 내 모든 스토리, 대화, 캐릭터, 사운드스케이프 및 수채화 일러스트는 교육 목적의 창작물입니다. CEFR 등급(A0–A2) 표기는 일반적인 자가 학습 기준일 뿐이며, ViVi 프랑스어는 특정 출판사, 공식 시험 기관(DELF/DALF 등), 관광청 또는 지방자치단체와 제휴·후원 관계가 없습니다.",
+          "terms4H": "4. 교육 및 여행 정보 면책 조항",
+          "terms4P": "본 앱은 자기 주도 어학 학습과 문화 체험을 위해 \"있는 그대로\" 제공되며 특정 시험 성적이나 습득 기간을 보장하지 않습니다. 학습 장면에 등장하는 요금, 지하철 노선, 운영 시간 등은 교육용 예시이므로 실제 프랑스 여행 시 현지 최신 공식 안내를 확인하시기 바랍니다.",
+          "terms5H": "5. 지식재산권 및 책임의 제한",
+          "terms5P": "ViVi 프랑스어에 포함된 모든 코드, 커리큘럼, 오디오, 음악 및 시각 아트워크는 저작권법의 보호를 받습니다. 내보낸 개인 여행 엽서의 비상업적 공유는 허용되나, 앱 콘텐츠의 무단 수집, 재배포, 상업적 재판매 또는 리버스 엔지니어링은 금지됩니다. 관련 법령이 허용하는 최대 범위 내에서 개발자는 앱 사용으로 인한 간접적·부수적 손해에 대해 책임을 지지 않습니다.",
+          "noticePre": "구독 복원, 오프라인 도시 팩 다운로드, 오디오 또는 기술적 도움이 필요하신가요? ",
+          "noticeLink": "기술 지원 및 FAQ 페이지",
+          "noticePost": "를 방문하시거나 이메일로 문의해 주세요: ",
+          "footerRights": "모든 권리 보유."
+        }
+      };
+
+      function normalizeLang(raw) {
+        const s = (raw || "").toLowerCase();
+        if (s === "zh-hant" || s.includes("hant") || s.includes("tw") || s.includes("hk") || s.includes("mo")) return "zh-Hant";
+        if (s.startsWith("zh")) return "zh";
+        if (s.startsWith("ja")) return "ja";
+        if (s.startsWith("ko")) return "ko";
+        if (s.startsWith("en")) return "en";
+        return "";
+      }
+
+      function resolveInitialLang() {
+        const params = new URLSearchParams(window.location.search);
+        const q = normalizeLang(params.get("lang"));
+        if (q) return q;
+        try {
+          const saved = normalizeLang(localStorage.getItem(STORAGE_KEY));
+          if (saved) return saved;
+        } catch (_) {}
+        return normalizeLang(navigator.language) || "en";
+      }
+
+      window.setLang = function (lang) {
+        const active = SUPPORTED.includes(lang) ? lang : (normalizeLang(lang) || "en");
+        const dict = T[active] || T.en;
+        document.documentElement.setAttribute("data-active-lang", active);
+        document.documentElement.setAttribute("lang", HTML_LANG[active] || "en");
+        document.title = dict.pageTitle || T.en.pageTitle;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        const strip = document.getElementById("cities-strip");
+        if (strip && dict.citiesList) {
+          strip.textContent = "";
+          dict.citiesList.split("|").forEach(function (city) {
+            const span = document.createElement("span");
+            span.className = "city-chip";
+            span.textContent = city;
+            strip.appendChild(span);
+          });
+        }
+
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === active);
+        });
+
+        const enc = encodeURIComponent(active);
+        const supUrl = "support.html?lang=" + enc;
+        const topSup = document.getElementById("support-link");
+        if (topSup) topSup.setAttribute("href", supUrl);
+        document.querySelectorAll(".support-nav").forEach(function (el) {
+          el.setAttribute("href", supUrl);
+        });
+
+        try { localStorage.setItem(STORAGE_KEY, active); } catch (_) {}
+      };
+
+      setLang(resolveInitialLang());
+    })();
+  </script>
+</body>
+</html>

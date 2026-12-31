@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — ViVi French</title>
+  <meta name="description" content="Official technical support, FAQ, subscription restore guide, offline city pack help, and troubleshooting for ViVi French iOS app." />
+  <style>
+    :root {
+      --paper: #FBF8F1;
+      --cream: #F3EBDA;
+      --white: #FFFDF8;
+      --ink: #24211B;
+      --soft: #6C6455;
+      --cobalt: #1E5C99;
+      --cobalt-deep: #154473;
+      --cobalt-soft: #DCEAF8;
+      --coral: #C84B52;
+      --gold: #D49520;
+      --sage: #3E8E63;
+      --border: #E5DBC7;
+      --shadow: 0 10px 28px rgba(36, 33, 27, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 14% 10%, rgba(30, 92, 153, 0.10), transparent 36%),
+        radial-gradient(circle at 86% 12%, rgba(212, 149, 32, 0.13), transparent 38%),
+        var(--paper);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--cobalt); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(251, 248, 241, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 1.04rem; }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--cobalt), var(--gold));
+      color: var(--white); display: grid; place-items: center;
+      font-family: Georgia, "New York", serif; font-weight: 700; font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(30, 92, 153, 0.25);
+    }
+    .nav-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.89rem; font-weight: 600; }
+    .nav-links a { color: var(--soft); }
+    .nav-links a:hover { color: var(--cobalt); text-decoration: none; }
+
+    .lang-toggle {
+      display: inline-flex; align-items: center; flex-wrap: wrap;
+      background: var(--cream); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--soft);
+      font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      padding: 4px 8px; border-radius: 999px; cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .lang-btn.active { background: var(--cobalt); color: var(--white); }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 34px 20px 64px; }
+    .hero {
+      background: linear-gradient(155deg, var(--white) 0%, var(--cream) 100%);
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 38px 34px; box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--cobalt); margin-bottom: 8px;
+    }
+    h1 {
+      font-family: Georgia, "New York", "Songti SC", serif;
+      font-size: clamp(1.75rem, 3.8vw, 2.35rem); line-height: 1.24; margin-bottom: 12px;
+    }
+    .lead { font-size: 1.02rem; color: var(--soft); max-width: 680px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cobalt); color: var(--white);
+      padding: 12px 20px; border-radius: 13px; font-weight: 700; font-size: 0.94rem;
+      box-shadow: 0 6px 16px rgba(30, 92, 153, 0.22);
+    }
+    .btn-primary:hover { background: var(--cobalt-deep); text-decoration: none; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); color: var(--ink);
+      border: 1px solid var(--border); padding: 12px 18px; border-radius: 13px;
+      font-weight: 600; font-size: 0.94rem;
+    }
+    .btn-secondary:hover { border-color: var(--cobalt); color: var(--cobalt); text-decoration: none; }
+
+    section { margin-top: 42px; }
+    h2 { font-family: Georgia, "New York", "Songti SC", serif; font-size: 1.48rem; margin-bottom: 16px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.02rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--soft); }
+
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    details.faq-item {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px 20px; box-shadow: var(--shadow);
+    }
+    details.faq-item[open] { border-color: var(--gold); background: #FFFDF8; }
+    details.faq-item summary {
+      cursor: pointer; list-style: none; font-weight: 700; font-size: 0.98rem;
+      color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 1.25rem; font-weight: 600; color: var(--coral); flex-shrink: 0; }
+    details.faq-item[open] summary::after { content: "−"; }
+    .faq-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.93rem; color: var(--soft); }
+    .faq-body ol, .faq-body ul { padding-left: 20px; margin-top: 6px; }
+    .faq-body li + li { margin-top: 4px; }
+
+    .contact-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+    }
+    .meta-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+    .meta-table td { padding: 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .meta-table tr:last-child td { border-bottom: none; }
+    .meta-key { width: 170px; font-weight: 700; color: var(--ink); }
+    .meta-val { color: var(--soft); }
+    .tip-box {
+      background: var(--cream); border-left: 3px solid var(--cobalt);
+      border-radius: 10px; padding: 13px 16px; margin-top: 16px;
+      font-size: 0.9rem; color: var(--ink);
+    }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 52px; padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; font-size: 0.86rem; color: var(--soft);
+    }
+    footer .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 26px 20px; }
+      .meta-key { width: 118px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand home-nav" href="index.html">
+        <span class="brand-mark">V</span>
+        <span data-i18n="brandName">ViVi French Support</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Support Navigation">
+          <a class="home-nav" href="index.html" data-i18n="navOverview">Overview</a>
+          <a class="privacy-nav" href="index.html#privacy" data-i18n="navPrivacy">Privacy</a>
+          <a class="legal-nav" href="index.html#disclaimer" data-i18n="navLegal">Legal</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" onclick="setLang('zh')">简中</button>
+          <button type="button" class="lang-btn" data-set-lang="zh-Hant" onclick="setLang('zh-Hant')">繁中</button>
+          <button type="button" class="lang-btn" data-set-lang="ja" onclick="setLang('ja')">日本語</button>
+          <button type="button" class="lang-btn" data-set-lang="ko" onclick="setLang('ko')">한국어</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow" data-i18n="heroEyebrow">Technical Support Center</div>
+      <h1 data-i18n="heroH1">How can we help with your French journey?</h1>
+      <p class="lead" data-i18n="heroLead"></p>
+      <div class="action-row">
+        <a class="btn-primary" href="mailto:support@vivi-french.app?subject=ViVi%20French%20iOS%20Support%20Request&body=App%20Version%3A%201.0.0%0AiOS%20Version%3A%20%0AiPhone%20Model%3A%20%0A%0ADescribe%20your%20issue%3A%20" data-i18n="emailCta">Email Technical Support</a>
+        <a class="btn-secondary" href="#faq" data-i18n="faqCta">Browse FAQ</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow" data-i18n="quickEyebrow">Quick Guides</div>
+      <h2 data-i18n="quickH2">Common Help Topics</h2>
+      <div class="quick-grid">
+        <article class="card">
+          <h3 data-i18n="q1Title"></h3>
+          <p data-i18n="q1Desc"></p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="q2Title"></h3>
+          <p data-i18n="q2Desc"></p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="q3Title"></h3>
+          <p data-i18n="q3Desc"></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="eyebrow" data-i18n="faqEyebrow">Troubleshooting &amp; FAQ</div>
+      <h2 data-i18n="faqH2">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary><span data-i18n="faq1Q"></span></summary>
+          <div class="faq-body">
+            <p data-i18n="faq1P"></p>
+            <ol>
+              <li data-i18n="faq1Li1"></li>
+              <li data-i18n="faq1Li2"></li>
+              <li data-i18n="faq1Li3"></li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary><span data-i18n="faq2Q"></span></summary>
+          <div class="faq-body">
+            <p data-i18n="faq2P"></p>
+            <ul>
+              <li data-i18n="faq2Li1"></li>
+              <li data-i18n="faq2Li2"></li>
+              <li data-i18n="faq2Li3"></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary><span data-i18n="faq3Q"></span></summary>
+          <div class="faq-body">
+            <p data-i18n="faq3P"></p>
+            <ul>
+              <li data-i18n="faq3Li1"></li>
+              <li data-i18n="faq3Li2"></li>
+              <li data-i18n="faq3Li3"></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary><span data-i18n="faq4Q"></span></summary>
+          <div class="faq-body">
+            <p data-i18n="faq4P"></p>
+            <ol>
+              <li data-i18n="faq4Li1"></li>
+              <li data-i18n="faq4Li2"></li>
+              <li data-i18n="faq4Li3"></li>
+              <li data-i18n="faq4Li4"></li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary><span data-i18n="faq5Q"></span></summary>
+          <div class="faq-body">
+            <ul>
+              <li data-i18n="faq5Li1"></li>
+              <li data-i18n="faq5Li2"></li>
+              <li data-i18n="faq5Li3"></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary><span data-i18n="faq6Q"></span></summary>
+          <div class="faq-body">
+            <p data-i18n="faq6P"></p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary><span data-i18n="faq7Q"></span></summary>
+          <div class="faq-body">
+            <p data-i18n="faq7P"></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="eyebrow" data-i18n="contactEyebrow">Direct Assistance</div>
+      <h2 data-i18n="contactH2">Contact Support</h2>
+      <div class="contact-card">
+        <p style="font-size: 0.94rem; color: var(--soft);" data-i18n="contactIntro"></p>
+        <table class="meta-table">
+          <tr>
+            <td class="meta-key" data-i18n="metaEmailK">Support Email</td>
+            <td class="meta-val"><a href="mailto:support@vivi-french.app">support@vivi-french.app</a></td>
+          </tr>
+          <tr>
+            <td class="meta-key" data-i18n="metaRespK">Response Time</td>
+            <td class="meta-val" data-i18n="metaRespV"></td>
+          </tr>
+          <tr>
+            <td class="meta-key" data-i18n="metaPlatK">Supported Platforms</td>
+            <td class="meta-val" data-i18n="metaPlatV"></td>
+          </tr>
+          <tr>
+            <td class="meta-key" data-i18n="metaLangK">App Languages</td>
+            <td class="meta-val" data-i18n="metaLangV"></td>
+          </tr>
+        </table>
+        <div class="tip-box" data-i18n="tipText"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 ViVi French. <span data-i18n="footerRights">All rights reserved.</span></div>
+      <div class="footer-links">
+        <a class="home-nav" href="index.html" data-i18n="footerOverview">App Overview</a>
+        <a class="privacy-nav" href="index.html#privacy" data-i18n="footerPrivacy">Privacy Policy</a>
+        <a class="legal-nav" href="index.html#disclaimer" data-i18n="footerLegal">Legal Disclaimer</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "vivi_french_web_lang";
+      const SUPPORTED = ["en", "zh", "zh-Hant", "ja", "ko"];
+      const HTML_LANG = { en: "en", zh: "zh-CN", "zh-Hant": "zh-Hant", ja: "ja", ko: "ko" };
+      const T = {
+        "en": {
+          "pageTitle": "Support — ViVi French",
+          "brandName": "ViVi French Support",
+          "navOverview": "Overview",
+          "navPrivacy": "Privacy",
+          "navLegal": "Legal",
+          "navContact": "Contact",
+          "heroEyebrow": "Technical Support Center",
+          "heroH1": "How can we help with your French journey?",
+          "heroLead": "Find quick answers on ViVi French Pass subscriptions, offline city pack downloads, microphone & French pronunciation setup, and troubleshooting—or reach our support team directly.",
+          "emailCta": "Email Technical Support",
+          "faqCta": "Browse FAQ",
+          "quickEyebrow": "Quick Guides",
+          "quickH2": "Common Help Topics",
+          "q1Title": "Billing & Restore Purchases",
+          "q1Desc": "Switched iPhones or reinstalled ViVi French? Open Profile → Restore Purchases to instantly reactivate your ViVi French Pass on the same Apple Account.",
+          "q2Title": "Offline City Packs",
+          "q2Desc": "Paris (Left Bank & Le Marais) is bundled inside the app. Other French regions download on demand via Apple CloudKit so you can learn smoothly in Airplane Mode.",
+          "q3Title": "Voice & Microphone Setup",
+          "q3Desc": "If French speaking drills do not respond, enable both Microphone and Speech Recognition for ViVi French under iOS Settings.",
+          "faqEyebrow": "Troubleshooting & FAQ",
+          "faqH2": "Frequently Asked Questions",
+          "faq1Q": "How do I restore my ViVi French Pass on a new device?",
+          "faq1P": "Make sure your iPhone is signed in with the same Apple Account used for the original purchase, then:",
+          "faq1Li1": "Open ViVi French and go to the Profile tab.",
+          "faq1Li2": "Tap Restore Purchases under Support & Legal (or tap Restore Purchases at the bottom of the ViVi French Pass paywall).",
+          "faq1Li3": "Wait a few seconds for Apple StoreKit to verify your subscription or Lifetime Pass.",
+          "faq2Q": "How do I manage, cancel, or request a refund for a subscription?",
+          "faq2P": "All billing is managed directly by Apple:",
+          "faq2Li1": "Cancel or switch plan: Open iOS Settings → Apple Account → Subscriptions → ViVi French.",
+          "faq2Li2": "Free trial reminder: Cancel at least 24 hours before the 7-day trial ends to avoid being charged.",
+          "faq2Li3": "Refunds: Visit reportaproblem.apple.com and sign in with your Apple Account.",
+          "faq3Q": "How do offline city packs work? What if a city download stalls?",
+          "faq3P": "ViVi French keeps the initial download lightweight while letting you carry full French cities offline:",
+          "faq3Li1": "Tap any additional French city to automatically download its lessons and native audio over Wi-Fi or cellular; once downloaded, it works 100% offline on flights and trains.",
+          "faq3Li2": "If a download stalls, check that you have a stable connection and at least 150 MB of free iPhone storage, then force-quit and reopen ViVi French to retry.",
+          "faq3Li3": "City packs are served from Apple's public CloudKit database—no iCloud Drive login is required.",
+          "faq4Q": "Why isn't the French speaking / pronunciation exercise recognizing my voice?",
+          "faq4P": "Please check the following quick steps:",
+          "faq4Li1": "Go to iOS Settings → Privacy & Security → Microphone and enable ViVi French.",
+          "faq4Li2": "Go to iOS Settings → Privacy & Security → Speech Recognition and enable ViVi French.",
+          "faq4Li3": "If you are in Airplane Mode on first use, briefly connect to Wi-Fi once so iOS can cache its built-in French (fr-FR) on-device speech model.",
+          "faq4Li4": "You can also tap Skip on any speaking prompt whenever you are in a quiet public space.",
+          "faq5Q": "I cannot hear French audio or city ambient music.",
+          "faq5Li1": "Check that your iPhone Silent / Ring switch is not muting playback and turn up your media volume.",
+          "faq5Li2": "Open ViVi French's Profile tab and confirm Soundscape & City Music is enabled.",
+          "faq5Li3": "If Bluetooth headphones are connected nearby, check that audio output is routed to your preferred speaker or earbuds.",
+          "faq6Q": "How do I switch between the 5 supported interface languages?",
+          "faq6P": "ViVi French automatically matches your iPhone's system language across English, Simplified Chinese, Traditional Chinese, Japanese, and Korean. You can manually switch anytime in Profile → Interface Language. All French dialogues and audio always remain in authentic French.",
+          "faq7Q": "Where is my learning progress saved? Does ViVi French upload my recordings?",
+          "faq7P": "All learning progress, stamped postcards, and spoken voice memories are stored strictly on your device. ViVi French never uploads your microphone recordings to our servers. Please note that deleting the app removes locally saved progress unless backed up through your device's iCloud or Finder backup.",
+          "contactEyebrow": "Direct Assistance",
+          "contactH2": "Contact Support",
+          "contactIntro": "Still stuck, spotted a typo in a French scene, or have a suggestion for future updates? Send us an email and we will get back to you promptly.",
+          "metaEmailK": "Support Email",
+          "metaRespK": "Response Time",
+          "metaRespV": "Usually within 24–48 business hours",
+          "metaPlatK": "Supported Platforms",
+          "metaPlatV": "iPhone running iOS 18.0 or later",
+          "metaLangK": "App Languages",
+          "metaLangV": "English, Chinese (Simplified & Traditional), Japanese & Korean UI (French course content)",
+          "tipText": "Helpful tip: When reporting a bug, please include your iPhone model, iOS version, city & stop name, and a screenshot if possible so we can resolve it quickly.",
+          "footerRights": "All rights reserved.",
+          "footerOverview": "App Overview",
+          "footerPrivacy": "Privacy Policy",
+          "footerLegal": "Legal Disclaimer"
+        },
+        "zh": {
+          "pageTitle": "技术支持 — ViVi 法语",
+          "brandName": "ViVi 法语 技术支持",
+          "navOverview": "应用介绍",
+          "navPrivacy": "隐私政策",
+          "navLegal": "法务声明",
+          "navContact": "联系我们",
+          "heroEyebrow": "官方技术支持中心",
+          "heroH1": "法语旅程中遇到问题？我们随时帮你解决。",
+          "heroLead": "快速查阅 ViVi 法语通行证订阅恢复、城市离线包下载、麦克风与端侧跟读设置等常见排查指南，或一键发邮件联系开发者团队。",
+          "emailCta": "发邮件联系技术支持",
+          "faqCta": "查看常见问题",
+          "quickEyebrow": "高频指引",
+          "quickH2": "常见协助入口",
+          "q1Title": "账单与恢复购买",
+          "q1Desc": "更换手机或重装应用？打开「我的 → 恢复历史购买」，即可在同一 Apple 账户下立即恢复全部通行证权益。",
+          "q2Title": "城市离线包下载",
+          "q2Desc": "巴黎（左岸与玛黑区）已内置于安装包中，其余法国名城按需通过 Apple CloudKit 下载，完成后飞行模式亦可离线畅学。",
+          "q3Title": "跟读与麦克风权限",
+          "q3Desc": "若法语跟读无反应，请在 iPhone 系统设置中同时为 ViVi 法语开启麦克风与语音识别权限。",
+          "faqEyebrow": "常见问题排查",
+          "faqH2": "常见问题解答",
+          "faq1Q": "更换新 iPhone 或重装后，如何恢复已购买的 ViVi 法语通行证？",
+          "faq1P": "请确认当前 iPhone 登录了购买时使用的同一 Apple 账户，然后按以下步骤操作：",
+          "faq1Li1": "打开 ViVi 法语，进入底部「我的」标签页。",
+          "faq1Li2": "点击「帮助与法律信息」中的「恢复历史购买」（或点击通行证购买页底部的「恢复购买」）。",
+          "faq1Li3": "等待数秒完成 Apple StoreKit 校验后，环法名城全部权益将立即恢复。",
+          "faq2Q": "如何管理订阅、取消自动续费或申请退款？",
+          "faq2P": "全部订阅扣款与退款均由 Apple 官方直接处理：",
+          "faq2Li1": "取消或更改方案：前往 iPhone「设置 → Apple 账户 → 订阅 → ViVi French」。",
+          "faq2Li2": "试用期提醒：如不打算续费，请在 7 天免费试用结束前至少 24 小时取消订阅。",
+          "faq2Li3": "退款申请：请登录 Apple 官方通道 reportaproblem.apple.com 提交退款请求。",
+          "faq3Q": "离线城市包怎么下载？如果下载卡住怎么办？",
+          "faq3P": "为兼顾轻首包与长途飞行断网学习，ViVi 法语采用按城按需下载架构：",
+          "faq3Li1": "点击任一新城市即可在 Wi-Fi 或移动网络下自动下载该城全部课件与法语原声，下载完成后即可 100% 离线使用。",
+          "faq3Li2": "如遇下载中断或卡住，请检查网络稳定且 iPhone 至少保留 150 MB 可用空间，随后上滑关闭并重新打开 App 重试。",
+          "faq3Li3": "城市包托管在 Apple 官方 CloudKit 公共只读库中，无需登录个人 iCloud 网盘即可直接下载。",
+          "faq4Q": "为什么法语跟读或配音练习无法识别我的声音？",
+          "faq4P": "请依次检查以下 4 项：",
+          "faq4Li1": "打开 iPhone「设置 → 隐私与安全性 → 麦克风」，确认已开启 ViVi French。",
+          "faq4Li2": "打开 iPhone「设置 → 隐私与安全性 → 语音识别」，确认已开启 ViVi French。",
+          "faq4Li3": "若首次使用正处于离线/飞行模式，建议短时连接一次 Wi-Fi，让 iOS 系统自动缓存内置法语（fr-FR）端侧识别模型。",
+          "faq4Li4": "若身处地铁或图书馆等不便开口的环境，也可随时点击跟读页的跳过按钮继续学习。",
+          "faq5Q": "听不到法语发音或城市背景音乐怎么办？",
+          "faq5Li1": "请检查 iPhone 侧面静音开关并适当调高媒体音量。",
+          "faq5Li2": "打开 ViVi 法语「我的」页面，确认「环境声景与城市音乐」开关已开启。",
+          "faq5Li3": "检查是否意外连接了附近的蓝牙耳机或音箱设备。",
+          "faq6Q": "如何在 5 种界面语言之间自由切换？",
+          "faq6P": "ViVi 法语默认自动匹配您的 iPhone 系统语言（支持简体中文、繁體中文、English、日本語、한국어）。您也可以随时在「我的 → 界面语言」中手动切换；法语学习原文与配音始终保持地道法语。",
+          "faq7Q": "我的学习进度和开口录音保存在哪里？会上传吗？",
+          "faq7P": "全部学习进度、旅行印章与开口留声均严格保存在您的 iPhone 本地，ViVi 法语绝不上传您的任何录音。卸载应用会清除本地存档，建议在更换设备前通过 iCloud 或 Finder 整机备份保留数据。",
+          "contactEyebrow": "联系开发者",
+          "contactH2": "联系技术支持",
+          "contactIntro": "如果以上指南未能解决您的问题，或在学习中发现了拼写瑕疵、有新功能建议，欢迎直接发送邮件给我们。",
+          "metaEmailK": "支持邮箱",
+          "metaRespK": "回复时效",
+          "metaRespV": "通常在 24–48 个工作小时内回复",
+          "metaPlatK": "支持系统",
+          "metaPlatV": "iPhone · iOS 18.0 及以上版本",
+          "metaLangK": "界面语言",
+          "metaLangV": "简体中文 / 繁體中文 / 英文 / 日语 / 韩语界面（地道法语课程）",
+          "tipText": "反馈小贴士：提交问题时若能附上您的 iPhone 机型、iOS 系统版本、所在城市与站点名称及截图，将帮助我们最快定位并修复。",
+          "footerRights": "保留所有权利。",
+          "footerOverview": "应用介绍",
+          "footerPrivacy": "隐私政策",
+          "footerLegal": "法务声明"
+        },
+        "zh-Hant": {
+          "pageTitle": "技術支援 — ViVi 法語",
+          "brandName": "ViVi 法語 技術支援",
+          "navOverview": "應用介紹",
+          "navPrivacy": "隱私權政策",
+          "navLegal": "法務聲明",
+          "navContact": "聯絡我們",
+          "heroEyebrow": "官方技術支援中心",
+          "heroH1": "法語旅程中遇到問題？我們隨時為您解決。",
+          "heroLead": "快速查閱 ViVi 法語通行證訂閱恢復、城市離線包下載、麥克風與端側跟讀設定等常見排查指南，或一鍵寄信聯絡開發者團隊。",
+          "emailCta": "發送郵件聯絡技術支援",
+          "faqCta": "查看常見問題",
+          "quickEyebrow": "熱門指引",
+          "quickH2": "常見協助入口",
+          "q1Title": "帳單與恢復購買",
+          "q1Desc": "更換手機或重裝應用程式？開啟「我的 → 恢復歷史購買」，即可在同一 Apple 帳號下立即恢復全部通行證權益。",
+          "q2Title": "城市離線包下載",
+          "q2Desc": "巴黎（左岸與瑪黑區）已內建於安裝包中，其餘法國名城按需透過 Apple CloudKit 下載，完成後飛航模式亦可離線暢學。",
+          "q3Title": "跟讀與麥克風權限",
+          "q3Desc": "若法語跟讀無反應，請在 iPhone 系統設定中同時為 ViVi 法語開啟麥克風與語音辨識權限。",
+          "faqEyebrow": "常見問題排查",
+          "faqH2": "常見問題解答",
+          "faq1Q": "更換新 iPhone 或重裝後，如何恢復已購買的 ViVi 法語通行證？",
+          "faq1P": "請確認目前 iPhone 已登入購買時使用的同一 Apple 帳號，然後依以下步驟操作：",
+          "faq1Li1": "開啟 ViVi 法語，進入底部「我的」分頁。",
+          "faq1Li2": "點擊「幫助與法律資訊」中的「恢復歷史購買」（或點擊通行證購買頁底部的「恢復購買」）。",
+          "faq1Li3": "等待數秒完成 Apple StoreKit 校驗後，環法名城全部權益將立即恢復。",
+          "faq2Q": "如何管理訂閱、取消自動續訂或申請退款？",
+          "faq2P": "所有訂閱扣款與退款皆由 Apple 官方直接處理：",
+          "faq2Li1": "取消或變更方案：前往 iPhone「設定 → Apple 帳號 → 訂閱項目 → ViVi French」。",
+          "faq2Li2": "試用期提醒：若不打算續訂，請於 7 天免費試用結束前至少 24 小時取消訂閱。",
+          "faq2Li3": "退款申請：請登入 Apple 官方管道 reportaproblem.apple.com 提交退款請求。",
+          "faq3Q": "離線城市包如何下載？若下載停住怎麼辦？",
+          "faq3P": "為兼顧輕量首包與長途飛行離線學習，ViVi 法語採用按城按需下載架構：",
+          "faq3Li1": "點擊任一新城市即可在 Wi-Fi 或行動網路下自動下載該城全部課件與法語原聲，下載完成後即可 100% 離線使用。",
+          "faq3Li2": "若下載中斷或停滯，請確認網路穩定且 iPhone 至少保留 150 MB 可用空間，隨後上滑關閉並重新開啟 App 重試。",
+          "faq3Li3": "城市包託管於 Apple 官方 CloudKit 公共唯讀資料庫中，無需登入個人 iCloud 雲碟即可下載。",
+          "faq4Q": "為什麼法語跟讀或配音練習無法辨識我的聲音？",
+          "faq4P": "請依序檢查以下 4 項：",
+          "faq4Li1": "開啟 iPhone「設定 → 隱私權與安全性 → 麥克風」，確認已開啟 ViVi French。",
+          "faq4Li2": "開啟 iPhone「設定 → 隱私權與安全性 → 語音辨識」，確認已開啟 ViVi French。",
+          "faq4Li3": "若首次使用正處於離線／飛航模式，建議短暫連接一次 Wi-Fi，讓 iOS 系統自動快取內建法語（fr-FR）端側辨識模型。",
+          "faq4Li4": "若身處捷運或圖書館等不便開口的環境，亦可隨時點擊跟讀頁的跳過按鈕繼續學習。",
+          "faq5Q": "聽不到法語發音或城市背景音樂怎麼辦？",
+          "faq5Li1": "請檢查 iPhone 側邊靜音開關並適當調高媒體音量。",
+          "faq5Li2": "開啟 ViVi 法語「我的」頁面，確認「環境聲景與城市音樂」開關已開啟。",
+          "faq5Li3": "檢查是否意外連接了附近的藍牙耳機或喇叭裝置。",
+          "faq6Q": "如何在 5 種介面語言之間自由切換？",
+          "faq6P": "ViVi 法語預設自動匹配您的 iPhone 系統語言（支援簡體中文、繁體中文、English、日本語、한국어）。您亦可隨時在「我的 → 介面語言」中手動切換；法語學習原文與配音始終保持道地法語。",
+          "faq7Q": "我的學習進度和開口錄音儲存在哪裡？會上傳嗎？",
+          "faq7P": "全部學習進度、旅行印章與開口留聲皆嚴格保存在您的 iPhone 本機，ViVi 法語絕不上傳您的任何錄音。解除安裝應用程式會清除本機存檔，建議於更換裝置前透過 iCloud 或 Finder 整機備份保留資料。",
+          "contactEyebrow": "聯絡開發者",
+          "contactH2": "聯絡技術支援",
+          "contactIntro": "如果以上指南未能解決您的問題，或在學習中發現了拼寫瑕疵、有新功能建議，歡迎直接寄信給我們。",
+          "metaEmailK": "支援信箱",
+          "metaRespK": "回覆時效",
+          "metaRespV": "通常在 24–48 個工作小時內回覆",
+          "metaPlatK": "支援系統",
+          "metaPlatV": "iPhone · iOS 18.0 及以上版本",
+          "metaLangK": "介面語言",
+          "metaLangV": "簡體中文 / 繁體中文 / 英文 / 日語 / 韓語介面（道地法語課程）",
+          "tipText": "回饋小撇步：提交問題時若能附上您的 iPhone 機型、iOS 系統版本、所在城市與站點名稱及截圖，將協助我們最快定位並修復。",
+          "footerRights": "保留所有權利。",
+          "footerOverview": "應用介紹",
+          "footerPrivacy": "隱私權政策",
+          "footerLegal": "法務聲明"
+        },
+        "ja": {
+          "pageTitle": "サポート — ViVi フランス語",
+          "brandName": "ViVi フランス語 サポート",
+          "navOverview": "概要",
+          "navPrivacy": "プライバシー",
+          "navLegal": "法的事項",
+          "navContact": "お問い合わせ",
+          "heroEyebrow": "テクニカルサポートセンター",
+          "heroH1": "フランス語学習の旅をサポートします",
+          "heroLead": "ViVi フランス語パスの復元、オフライン都市パックのダウンロード、マイク・発音設定、トラブルシューティングのよくある質問をご確認いただくか、サポートチームまで直接ご連絡ください。",
+          "emailCta": "テクニカルサポートにメールする",
+          "faqCta": "よくある質問を見る",
+          "quickEyebrow": "クイックガイド",
+          "quickH2": "よくあるヘルプトピック",
+          "q1Title": "請求と購入の復元",
+          "q1Desc": "機種変更や再インストール後は、「プロフィール」→「購入の復元」から同じApple Accountでパスをすぐ再有効化できます。",
+          "q2Title": "オフライン都市パック",
+          "q2Desc": "パリ（左岸＆マレ）はアプリに内蔵済み。他のフランス都市はApple CloudKit経由でオンデマンド取得でき、機内モードでも快適に学べます。",
+          "q3Title": "音声とマイクの設定",
+          "q3Desc": "発音練習が反応しない場合は、iOSの「設定」でViVi Frenchのマイクと音声認識の両方をオンにしてください。",
+          "faqEyebrow": "トラブルシューティングとFAQ",
+          "faqH2": "よくある質問",
+          "faq1Q": "新しいデバイスでViVi フランス語パスを復元するには？",
+          "faq1P": "元の購入時に使用したApple AccountでiPhoneにサインインしていることを確認し、次の手順を行ってください：",
+          "faq1Li1": "ViVi フランス語を開き、「プロフィール」タブへ移動します。",
+          "faq1Li2": "「サポートと法的事項」内の「購入の復元」（またはパス購入画面下部の「購入の復元」）をタップします。",
+          "faq1Li3": "Apple StoreKitによる確認が完了するまで数秒待つと、フランス各地の名都市の特典が復元されます。",
+          "faq2Q": "サブスクリプションの管理・キャンセル・返金申請の方法は？",
+          "faq2P": "すべての課金と返金はAppleによって直接管理されます：",
+          "faq2Li1": "キャンセル・プラン変更：iPhoneの「設定」→「Apple Account」→「サブスクリプション」→「ViVi French」を開きます。",
+          "faq2Li2": "無料トライアルの注意：課金を防ぐには、7日間トライアル終了の24時間前までにキャンセルしてください。",
+          "faq2Li3": "返金申請：Apple公式の reportaproblem.apple.com にサインインして手続きしてください。",
+          "faq3Q": "オフライン都市パックの仕組みは？ダウンロードが止まったら？",
+          "faq3P": "初回アプリ容量を抑えつつフライト中でもオフライン学習できるよう、都市ごとにパックを配信しています：",
+          "faq3Li1": "任意のフランス都市をタップすると、Wi-Fiまたはモバイル通信でレッスンと音声を自動ダウンロードします。完了後は100%オフラインで利用可能です。",
+          "faq3Li2": "ダウンロードが止まった場合は、安定した通信環境と150MB以上の空き容量を確認のうえ、アプリを一度終了して再起動し再試行してください。",
+          "faq3Li3": "都市パックはAppleのパブリックCloudKitデータベースから配信されるため、iCloud Driveへのログインは不要です。",
+          "faq4Q": "フランス語の発音練習で自分の声が認識されません。",
+          "faq4P": "以下の4点をご確認ください：",
+          "faq4Li1": "iOSの「設定」→「プライバシーとセキュリティ」→「マイク」でViVi Frenchをオンにします。",
+          "faq4Li2": "iOSの「設定」→「プライバシーとセキュリティ」→「音声認識」でViVi Frenchをオンにします。",
+          "faq4Li3": "初回利用時に機内モードの場合は、iOSが内蔵のフランス語（fr-FR）オンデバイスモデルを取得できるよう、一度Wi-Fiに接続してください。",
+          "faq4Li4": "電車内や図書館など声が出せない環境では、スキップボタンから次のステップへ進めます。",
+          "faq5Q": "フランス語の音声や都市のBGMが聞こえません。",
+          "faq5Li1": "iPhone本体の消音スイッチやメディア音量をご確認ください。",
+          "faq5Li2": "ViVi フランス語の「プロフィール」タブで「サウンドスケープと都市音楽」がオンになっているか確認してください。",
+          "faq5Li3": "近くのBluetoothイヤホンやスピーカーに音声が出力されていないかご確認ください。",
+          "faq6Q": "対応する5つのインターフェース言語を切り替える方法は？",
+          "faq6P": "ViVi フランス語はiPhoneのシステム言語（英語・簡体字中国語・繁体字中国語・日本語・韓国語）に自動対応します。「プロフィール」→「インターフェース言語」からいつでも手動で切り替え可能です。学習用のフランス語会話・音声は常に自然なフランス語のままです。",
+          "faq7Q": "学習データや発話録音はどこに保存されますか？アップロードされますか？",
+          "faq7P": "すべての学習進捗、都市スタンプ、発話録音はお使いのiPhone内にのみ保存されます。マイク録音が開発者サーバーへ送信されることは一切ありません。アプリを削除するとローカルデータも削除されるため、機種変更前はiCloudまたはFinderバックアップをご利用ください。",
+          "contactEyebrow": "直接のサポート",
+          "contactH2": "サポートに問い合わせる",
+          "contactIntro": "問題が解決しない場合や、シーン内の誤字・ご要望などがありましたら、お気軽にメールでご連絡ください。",
+          "metaEmailK": "サポートメール",
+          "metaRespK": "応答時間",
+          "metaRespV": "通常24〜48営業時間以内",
+          "metaPlatK": "対応プラットフォーム",
+          "metaPlatV": "iOS 18.0以降を搭載したiPhone",
+          "metaLangK": "アプリ対応言語",
+          "metaLangV": "英語・中国語（簡体字／繁体字）・日本語・韓国語UI（フランス語コース）",
+          "tipText": "ヒント：不具合をご報告いただく際は、iPhoneの機種名、iOSバージョン、該当の都市・スポット名、可能であればスクリーンショットを添えていただけると迅速に対応できます。",
+          "footerRights": "All rights reserved.",
+          "footerOverview": "アプリ概要",
+          "footerPrivacy": "プライバシーポリシー",
+          "footerLegal": "法的免責事項"
+        },
+        "ko": {
+          "pageTitle": "고객지원 — ViVi 프랑스어",
+          "brandName": "ViVi 프랑스어 고객지원",
+          "navOverview": "소개",
+          "navPrivacy": "개인정보처리방침",
+          "navLegal": "법적 고지",
+          "navContact": "문의하기",
+          "heroEyebrow": "기술 지원 센터",
+          "heroH1": "프랑스어 학습 여정을 어떻게 도와드릴까요?",
+          "heroLead": "ViVi 프랑스어 패스 복원, 오프라인 도시 팩 다운로드, 마이크 및 발음 인식 설정 등 자주 묻는 질문을 확인하거나 지원팀에 직접 이메일로 문의하세요.",
+          "emailCta": "기술 지원팀에 이메일 보내기",
+          "faqCta": "자주 묻는 질문(FAQ) 보기",
+          "quickEyebrow": "빠른 가이드",
+          "quickH2": "자주 찾는 도움말",
+          "q1Title": "결제 및 구매 복원",
+          "q1Desc": "iPhone을 교체하거나 앱을 재설치하셨나요? 프로필 → 구매 복원을 눌러 동일한 Apple 계정으로 패스를 즉시 복원하세요.",
+          "q2Title": "오프라인 도시 팩",
+          "q2Desc": "파리(좌안 & 마레)는 앱에 기본 내장되어 있으며, 다른 프랑스 도시는 Apple CloudKit으로 필요 시 다운로드해 비행기 모드에서도 학습할 수 있습니다.",
+          "q3Title": "음성 및 마이크 설정",
+          "q3Desc": "말하기 연습이 반응하지 않으면 iOS 설정에서 ViVi French의 마이크와 음성 인식 권한을 모두 허용해 주세요.",
+          "faqEyebrow": "문제 해결 및 FAQ",
+          "faqH2": "자주 묻는 질문",
+          "faq1Q": "새 기기에서 ViVi 프랑스어 패스를 어떻게 복원하나요?",
+          "faq1P": "원래 구매에 사용한 동일한 Apple 계정으로 iPhone에 로그인되어 있는지 확인한 뒤 아래 순서를 따르세요:",
+          "faq1Li1": "ViVi 프랑스어를 열고 프로필 탭으로 이동합니다.",
+          "faq1Li2": "지원 및 법적 고지의 구매 복원(또는 패스 구매 화면 하단의 구매 복원)을 탭합니다.",
+          "faq1Li3": "Apple StoreKit 확인이 완료될 때까지 잠시 기다리면 프랑스 명도시 전체 혜택이 즉시 복원됩니다.",
+          "faq2Q": "구독을 관리·취소하거나 환불을 요청하려면 어떻게 하나요?",
+          "faq2P": "모든 결제와 환불은 Apple에서 직접 처리합니다:",
+          "faq2Li1": "구독 취소 또는 변경: iPhone 설정 → Apple 계정 → 구독 → ViVi French로 이동하세요.",
+          "faq2Li2": "무료 체험 안내: 요금 청구를 피하려면 7일 무료 체험 종료 최소 24시간 전에 취소해야 합니다.",
+          "faq2Li3": "환불 신청: reportaproblem.apple.com에 접속해 Apple 계정으로 로그인하세요.",
+          "faq3Q": "오프라인 도시 팩은 어떻게 작동하나요? 다운로드가 멈추면 어떻게 하나요?",
+          "faq3P": "초기 설치 용량을 가볍게 유지하면서도 비행 중 오프라인 학습이 가능하도록 도시별 팩을 제공합니다:",
+          "faq3Li1": "원하는 프랑스 도시를 탭하면 Wi-Fi 또는 셀룰러 네트워크로 레슨과 원어민 오디오가 자동 다운로드되며, 완료 후 100% 오프라인으로 이용할 수 있습니다.",
+          "faq3Li2": "다운로드가 멈추면 네트워크 연결과 150MB 이상의 여유 저장 공간을 확인한 뒤 앱을 완전히 종료하고 다시 열어 재시도해 주세요.",
+          "faq3Li3": "도시 팩은 Apple의 공개 CloudKit 데이터베이스에서 제공되므로 별도의 iCloud Drive 로그인 없이 이용할 수 있습니다.",
+          "faq4Q": "프랑스어 말하기/발음 연습에서 제 목소리를 인식하지 못합니다.",
+          "faq4P": "다음 4단계를 확인해 주세요:",
+          "faq4Li1": "iOS 설정 → 개인정보 보호 및 보안 → 마이크로 이동하여 ViVi French를 활성화합니다.",
+          "faq4Li2": "iOS 설정 → 개인정보 보호 및 보안 → 음성 인식으로 이동하여 ViVi French를 활성화합니다.",
+          "faq4Li3": "처음 사용 시 비행기 모드인 경우, iOS가 내장 프랑스어(fr-FR) 온디바이스 모델을 캐시할 수 있도록 잠시 Wi-Fi에 연결해 주세요.",
+          "faq4Li4": "지하철이나 도서관처럼 소리 내기 어려운 공간에서는 건너뛰기 버튼을 눌러 학습을 계속할 수 있습니다.",
+          "faq5Q": "프랑스어 오디오나 도시 배경 음악이 들리지 않습니다.",
+          "faq5Li1": "iPhone 측면 무음 스위치와 미디어 음량을 확인해 주세요.",
+          "faq5Li2": "ViVi 프랑스어 프로필 탭에서 사운드스케이프 및 도시 음악이 켜져 있는지 확인하세요.",
+          "faq5Li3": "근처 블루투스 이어폰이나 스피커로 오디오가 연결되어 있는지 확인해 주세요.",
+          "faq6Q": "지원되는 5가지 인터페이스 언어는 어떻게 전환하나요?",
+          "faq6P": "ViVi 프랑스어는 iPhone 시스템 언어(영어, 중국어 간체/번체, 일본어, 한국어)에 자동으로 맞춰집니다. 프로필 → 인터페이스 언어에서 언제든 수동 변경할 수 있으며, 프랑스어 학습 대화와 음성은 항상 정통 프랑스어로 유지됩니다.",
+          "faq7Q": "학습 진행도와 녹음 파일은 어디에 저장되나요? 서버로 업로드되나요?",
+          "faq7P": "모든 학습 진행도, 도시 스탬프 및 음성 기록은 사용자의 iPhone 기기 내부에만 저장되며 개발자 서버로 절대 업로드되지 않습니다. 앱을 삭제하면 로컬 데이터도 제거되므로 기기 변경 전 iCloud 또는 Finder 백업을 권장합니다.",
+          "contactEyebrow": "직접 지원",
+          "contactH2": "지원팀에 문의하기",
+          "contactIntro": "위 안내로 해결되지 않았거나 학습 장면의 오탈자 제보, 개선 아이디어가 있다면 이메일로 연락해 주세요. 신속히 답변드리겠습니다.",
+          "metaEmailK": "지원 이메일",
+          "metaRespK": "응답 시간",
+          "metaRespV": "보통 영업일 기준 24~48시간 이내",
+          "metaPlatK": "지원 플랫폼",
+          "metaPlatV": "iOS 18.0 이상을 실행하는 iPhone",
+          "metaLangK": "앱 지원 언어",
+          "metaLangV": "영어, 중국어(간체·번체), 일본어, 한국어 UI (프랑스어 코스 콘텐츠)",
+          "tipText": "도움말: 버그를 제보하실 때 iPhone 모델명, iOS 버전, 해당 도시 및 명소 이름, 가능하면 스크린샷을 함께 보내주시면 더욱 빠르게 해결할 수 있습니다.",
+          "footerRights": "모든 권리 보유.",
+          "footerOverview": "앱 개요",
+          "footerPrivacy": "개인정보처리방침",
+          "footerLegal": "법적 고지"
+        }
+      };
+
+      function normalizeLang(raw) {
+        const s = (raw || "").toLowerCase();
+        if (s === "zh-hant" || s.includes("hant") || s.includes("tw") || s.includes("hk") || s.includes("mo")) return "zh-Hant";
+        if (s.startsWith("zh")) return "zh";
+        if (s.startsWith("ja")) return "ja";
+        if (s.startsWith("ko")) return "ko";
+        if (s.startsWith("en")) return "en";
+        return "";
+      }
+
+      function resolveInitialLang() {
+        const params = new URLSearchParams(window.location.search);
+        const q = normalizeLang(params.get("lang"));
+        if (q) return q;
+        try {
+          const saved = normalizeLang(localStorage.getItem(STORAGE_KEY));
+          if (saved) return saved;
+        } catch (_) {}
+        return normalizeLang(navigator.language) || "en";
+      }
+
+      window.setLang = function (lang) {
+        const active = SUPPORTED.includes(lang) ? lang : (normalizeLang(lang) || "en");
+        const dict = T[active] || T.en;
+        document.documentElement.setAttribute("data-active-lang", active);
+        document.documentElement.setAttribute("lang", HTML_LANG[active] || "en");
+        document.title = dict.pageTitle || T.en.pageTitle;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === active);
+        });
+
+        const enc = encodeURIComponent(active);
+        document.querySelectorAll(".home-nav").forEach(function (el) {
+          el.setAttribute("href", "index.html?lang=" + enc);
+        });
+        document.querySelectorAll(".privacy-nav").forEach(function (el) {
+          el.setAttribute("href", "index.html?lang=" + enc + "#privacy");
+        });
+        document.querySelectorAll(".legal-nav").forEach(function (el) {
+          el.setAttribute("href", "index.html?lang=" + enc + "#disclaimer");
+        });
+
+        try { localStorage.setItem(STORAGE_KEY, active); } catch (_) {}
+      };
+
+      setLang(resolveInitialLang());
+    })();
+  </script>
+</body>
+</html>
